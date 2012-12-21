@@ -28,3 +28,14 @@ Otherwise in item-based navigation, you need a strict list of items, like:
 ```
 
 But the actual tags are not enforced. Dividitis is not discriminated :)
+
+## Notable behaviors
+
++ When using item based navigation, you can go wild with your items. Each one can be of different size, and have different margins & paddings. Sly is smart, and can figure it out :)
+
++ When **forceCentered** item navigation is used, every item is considered to be a separate page. That's so the pages bar could render page button for each item.
+Check the **forceCentered** horizontal examples in demo page. Also, the **nextPage** & **prevPage** methods in this case do the exact same thing as **next** & **prev** methods.
+
++ When margin of a first item (`margin-top` for vertical, `margin-left` for horizontal) is `0`, the last margin of last item is ignored,
+and SLIDEE wont go past the last item border-box. Thats so you don't have to fix last item margins with `li:last-child { margin-right: 0; }`, or class on last child to support older
+browsers when you want only spaces between items, but not between first/last item and a SLIDEE border.
