@@ -23,8 +23,6 @@ $frame.sly('activate', 2);
 
 ## Methods
 
----
-
 #### activate
 
 ```js
