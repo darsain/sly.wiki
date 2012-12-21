@@ -97,3 +97,22 @@ function (index) {
 **activeClass:** `default: 'active'` Class name for active item.
 
 **disabledClass:** `default: 'disabled'` Class name for disabled buttons. (e.g.: "Previous item" button when first item is selected)
+
+## Changing defaults
+
+All default options are stored in `jQuery.fn.sly.defaults` object. Modifying them is as easy as:
+
+```js
+jQuery.fn.sly.defaults.speed = 300;
+jQuery.fn.sly.defaults.dragHandle = true;
+```
+
+You can also extend the default object with your modified options:
+
+```js
+jQuery.extend(jQuery.fn.sly.defaults, {
+	speed: 300,
+	dragHandle: true
+});
+```
+Now all sly calls will have these values as default.
