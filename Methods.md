@@ -1,0 +1,208 @@
+Sly has a bunch of very useful methods that provide almost any functionality required. You can call them via `.sly()` proxy, or directly on a plugin instance. You can get the instance by:
+
+```js
+// Passing `true` into the `returnInstance` argument
+var sly = $('#frame').sly(options, true);
+var sly = $('#frame').sly(true);
+
+// Retrieving it from a FRAME element data
+var sly = $('#frame').sly(options).data('sly');
+```
+
+You can than call all methods directly on a returned sly object.
+
+```js
+sly.activate(2);
+```
+
+The same method called via `.sly()` proxy than looks like this:
+
+```js
+$frame.sly('activate', 2);
+```
+
+## Methods
+
+---
+
+#### activate
+
+```js
+sly.activate( item );
+```
+
+Activates an item, and depending on a navigation type, repositions it. Irrelevant in non-item based navigation.
+
+**item:** Index or DOM element of an item in SLIDEE that should be activated. Items index starts at 0.
+
+---
+
+#### activatePage
+
+```js
+sly.activatePage( index );
+```
+
+Activate a page.
+
+**index:** Index of a page that should be activated, starting at 0.
+
+---
+
+#### cycle
+
+```js
+sly.cycle();
+```
+
+Starts automated cycling.
+
+---
+
+#### pause
+
+```js
+sly.pause();
+```
+
+Pause automated cycling.
+
+---
+
+#### toggle
+
+```js
+sly.toggle();
+```
+
+Start when paused, or pause when cycling.
+
+---
+
+#### destroy
+
+```js
+sly.destroy();
+```
+
+Removes `sly` instance, resets positions, and unbinds all attached events. When called via `.sly()` proxy, you can also use an alias:
+
+```js
+$frame.sly(false); // does the same thing
+```
+
+---
+
+#### next
+
+```js
+sly.next();
+```
+
+Activates next item. Irrelevant in non-item based navigation.
+
+---
+
+#### prev
+
+```js
+sly.prev();
+```
+
+Activates previous item. Irrelevant in non-item based navigation.
+
+---
+
+#### nextPage
+
+```js
+sly.nextPage();
+```
+
+Activates next page. When **forceCentered** navigation is used, this is a mere alias of a **next** method.
+
+---
+
+#### prevPage
+
+```js
+sly.prevPage();
+```
+
+Activates previous page. When **forceCentered** navigation is used, this is a mere alias of a **prev** method.
+
+---
+
+#### reload
+
+```js
+sly.reload();
+```
+
+Reloads `sly` instance. Call it if any change has happened to SLIDEE content, like things have been appended, removed, or resized.
+
+---
+
+#### set
+
+```js
+sly.set( [ propertyName/object [, value ] ] );
+```
+
+Updates one, or multiple values in an options object.
+
+```js
+sly.set('speed', 0); // Updates one property in options object
+sly.set({ speed: 0, cycleInterval: 0 }); // Extends current options object
+```
+
+Right now only a simple options can be updated (like `speed`, `cycleInterval`, class names ...).
+
+---
+
+#### toCenter
+
+```js
+sly.toCenter( [ target ] );
+```
+
+Positions **target** to the center of a visible FRAME. When no **target** is passed, the whole SLIDEE will be used.
+
+**target:** In item based navigation, it can be an item index, or an item DOM element. When no **itemNav** is enabled, it can be a selector or a DOM element of anything inside of SLIDEE.
+
+Examples:
+
+```js
+// Item based navigation
+sly.toCenter(2); // Position 3rd item in SLIDEE to the center
+sly.toCenter($items.eq(1)); // Position 2nd item in SLIDEE to the center
+
+// Non item based content
+sly.toCenter('h2'); // Position first H2 element in SLIDEEto the center
+var $2ndHeader = $('h2').eq(1);
+sly.toCenter($2ndHeader); // Position second H2 element in SLIDEE to the center
+```
+
+---
+
+#### toStart
+
+```js
+sly.toStart( [ target ] );
+```
+
+Animates target to the start of a visible frame. Doesn't work for items when any type of centered item navigation is used, but you can still use it to go to the start of the SLIDEE.
+
+**target:** In item based navigation, it can be an item index, or an item DOM element. When no **itemNav** is enabled, it can be a selector or a DOM element of anything inside of SLIDEE.
+
+---
+
+#### toEnd
+
+```js
+sly.toEnd( [ target ] );
+```
+
+Animates target to the end of a visible frame. Doesn't work for items when any type of centered item navigation is used, but you can still use it to go to the start of the SLIDEE.
+
+**target:** In item based navigation, it can be an item index, or an item DOM element. When no **itemNav** is enabled, it can be a selector or a DOM element of anything inside of SLIDEE.
