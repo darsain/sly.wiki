@@ -23,6 +23,8 @@ With this navigation type, each item is considered to be a separate page.
 
 **minHandleSize:** `default: 50` Minimal size of a handle in pixels. Relevant only when **dynamicHandle** is enabled.
 
+**clickBar:** `default: 0` Enables navigation by clicking on scrollbar.
+
 **syncFactor:** `default: 0.50` Controls the smoothness/speed of a handle to SLIDEE synchronization animation. Floating point in range 0-1, where 1 = immediate, 0 = infinity.
 
 ***
