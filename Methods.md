@@ -131,6 +131,32 @@ Activates previous page. When **forceCentered** navigation is used, this is a me
 
 ---
 
+#### on
+
+```js
+sly.on(eventName, callback);
+```
+
+Registers a callback to one of the Sly events. All available events and arguments they receive can be found in [Callbacks & DOM Events documentation](https://github.com/Darsain/sly/wiki/Callbacks-&-DOM-Events).
+
+**eventName:** `String` Name of the event.
+**callback:** `Mixed` Callback function, or an array with callback function.
+
+---
+
+#### off
+
+```js
+sly.off(eventName [, callback ]);
+```
+
+Removes one, multiple, or all callbacks from one of the Sly events.
+
+**eventName:** `String` Name of the event.
+**callback:** `Mixed` Callback function, or an array with callback functions to be removed. Omit to remove all callbacks.
+
+---
+
 #### reload
 
 ```js
