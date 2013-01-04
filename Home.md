@@ -40,7 +40,7 @@ New instance has to be than initiated. That is to give you time to bind callback
 sly.init();
 ```
 
-The `.init()` method returns the very same instance it is called on, so if you are binding callbacks via a `callbackMap` argument, or not binding callbacks at all, you can initiate the instance right after the `new Sly` call. the `sly` variable will be the same.
+The `.init()` method returns the very same instance it is called on, so if you are binding callbacks via a `callbackMap` argument, or not binding callbacks at all, you can initiate the instance right after the `new Sly` call. The `sly` variable will be the same.
 
 ```js
 var sly = new Sly(frame, options, callbackMap).init();
