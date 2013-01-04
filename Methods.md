@@ -1,24 +1,23 @@
-Sly has a bunch of very useful methods that provide almost any functionality required. You can call them via `.sly()` proxy, or directly on a plugin instance. You can get the instance by:
+Sly has a bunch of very useful methods that provide almost any functionality required. You can call them via a `.sly()` proxy, or directly on a Sly object. You can get the object by:
 
 ```js
-// Passing `true` into the `returnInstance` argument
-var sly = $('#frame').sly(options, true);
-var sly = $('#frame').sly(true);
-
 // Retrieving it from a FRAME element data
 var sly = $('#frame').sly(options).data('sly');
+
+// Creating a Sly instance manually, and storing it in a variable
+var sly = new Sly($('#frame'), options).init(); // Has to be initiated
 ```
 
-You can than call all methods directly on a returned sly object.
+You can than call all methods directly on a Sly object.
 
 ```js
 sly.activate(2);
 ```
 
-The same method called via `.sly()` proxy than looks like this:
+The same method called via a `.sly()` proxy than looks like this:
 
 ```js
-$frame.sly('activate', 2);
+$('#frame').sly('activate', 2);
 ```
 
 ## Methods
