@@ -17,4 +17,4 @@ If Sly is called on more than one element, it returns a plugin instance for a fi
 - [Markup](https://github.com/Darsain/sly/wiki/Markup) - how should the HTML look like
 - [Options](https://github.com/Darsain/sly/wiki/Options)
 - [Methods](https://github.com/Darsain/sly/wiki/Methods)
-- [Events](https://github.com/Darsain/sly/wiki/Events)
+- [Callbacks & DOM Events](https://github.com/Darsain/sly/wiki/Callbacks-&-DOM-Events)
