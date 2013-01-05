@@ -22,6 +22,69 @@ $('#frame').sly('activate', 2);
 
 ## Methods
 
+#### init
+
+```js
+sly.init();
+```
+
+Initiates Sly instance. Needed only when ignoring jQuery, and calling `Sly` class directly as documented in the [Introduction](https://github.com/Darsain/sly/wiki).
+
+This method returns the very same object it was called on, so you can chain it right after the instance creation:
+
+```js
+var sly = new Sly(frame, options, callbackMap).init();
+```
+
+The purpose if this method is to give you space to register callbacks to Sly events before anything happens.
+
+---
+
+#### getPos
+
+```js
+sly.getPos();
+```
+
+Returns a position object:
+
+```
+{
+	cur: 100,  // current position
+	dest: 300, // when in animation, this is the destination
+	min: 0,    // min position - i.e. start
+	max: 2000  // max position - i.e. end
+}
+```
+
+---
+
+#### getRel
+
+```js
+sly.getRel();
+```
+
+Returns a relatives object. Some of the properties are relevant only in item-based navigation:
+
+```
+{
+	activeItem: 3,    // current active item index
+	activePage: 0,    // current active page index
+	firstItem: 0,     // first completely visible item in a FRAME
+	centerItem: 2,    // item lying in the center of a visible FRAME
+	lastItem: 4,      // last completely visible item in a FRAME
+	frameSize: 940,   // FRAME size in a direction of a current sly
+	sbSize: 940,      // scrollbar size in a direction of a current sly
+	handleSize: 157,  // scrollbar handle size in a direction of a current sly
+	items: 30,        // number of items
+	pages: 6,         // number of pages
+	slideeSize: 5640  // SLIDEE size in a direction of a current sly
+}
+```
+
+---
+
 #### activate
 
 ```js
@@ -52,7 +115,7 @@ Activate a page.
 sly.cycle();
 ```
 
-Starts automated cycling.
+Start automated cycling.
 
 ---
 
@@ -85,7 +148,7 @@ sly.destroy();
 Removes `sly` instance, resets positions, and unbinds all attached events. When called via `.sly()` proxy, you can also use an alias:
 
 ```js
-$frame.sly(false); // does the same thing
+$('#frame').sly(false); // does the same thing
 ```
 
 ---
@@ -116,7 +179,7 @@ Activates previous item. Irrelevant in non-item based navigation.
 sly.nextPage();
 ```
 
-Activates next page. When **forceCentered** navigation is used, this is a mere alias of a **next** method.
+Activates next page. When **forceCentered** navigation is used, this is a mere alias of `.next()` method.
 
 ---
 
@@ -126,7 +189,7 @@ Activates next page. When **forceCentered** navigation is used, this is a mere a
 sly.prevPage();
 ```
 
-Activates previous page. When **forceCentered** navigation is used, this is a mere alias of a **prev** method.
+Activates previous page. When **forceCentered** navigation is used, this is a mere alias of `.prev()` method.
 
 ---
 
@@ -194,6 +257,30 @@ Right now only a simple options can be updated (like `speed`, `cycleInterval`, c
 
 ---
 
+#### slideTo
+
+```js
+sly.slideTo( position );
+```
+
+Animate SLIDEE to a specific position. In item based navigation, final position will be adjusted to snap items to edge/center of the frame.
+
+- **position:** `Integer` New SLIDEE position. It will be adjusted to fit within `pos.min` and `pos.max`.
+
+---
+
+#### slideBy
+
+```js
+sly.slideBy( delta );
+```
+
+Animate SLIDEE by an amount of pixels. In item based navigation, final position will be adjusted to snap items to edge/center of the frame.
+
+- **delta:** `Integer` New SLIDEE position. Negative animates towards the beginning, positive towards the end. The final position will be adjusted to fit within `pos.min` and `pos.max`.
+
+---
+
 #### toCenter
 
 ```js
@@ -239,4 +326,4 @@ sly.toEnd( [ target ] );
 
 Animates target to the end of a visible frame. Doesn't work for items when any type of centered item navigation is used, but you can still use it to go to the start of the SLIDEE.
 
-**target:** In item based navigation, it can be an item index, or an item DOM element. When no **itemNav** is enabled, it can be a selector or a DOM element of anything inside of SLIDEE.
+- **target:** In item based navigation, it can be an item index, or an item DOM element. When no **itemNav** is enabled, it can be a selector or a DOM element of anything inside of SLIDEE.
