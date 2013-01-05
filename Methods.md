@@ -30,7 +30,7 @@ sly.activate( item );
 
 Activates an item, and depending on a navigation type, repositions it. Irrelevant in non-item based navigation.
 
-**item:** Index or DOM element of an item in SLIDEE that should be activated. Items index starts at 0.
+- **item:** Index or DOM element of an item in SLIDEE that should be activated. Items index starts at 0.
 
 ---
 
@@ -42,7 +42,7 @@ sly.activatePage( index );
 
 Activate a page.
 
-**index:** Index of a page that should be activated, starting at 0.
+- **index:** Index of a page that should be activated, starting at 0.
 
 ---
 
@@ -138,8 +138,19 @@ sly.on(eventName, callback);
 
 Registers a callback to one of the Sly events. All available events and arguments they receive can be found in [Callbacks & DOM Events documentation](https://github.com/Darsain/sly/wiki/Callbacks-&-DOM-Events).
 
-**eventName:** `String` Name of the event.
-**callback:** `Mixed` Callback function, or an array with callback function.
+- **eventName:** `Mixed` Name of the event, or callback map object.
+- **callback:** `Mixed` Callback function, or an array with callback function.
+
+Passing the callback map object as a first argument:
+
+```js
+sly.on({
+	load: function () {},
+	move: [function () {}, function () {}]
+});
+```
+
+Binds one callback to `load` event, and two callbacks to `move` event.
 
 ---
 
@@ -151,8 +162,8 @@ sly.off(eventName [, callback ]);
 
 Removes one, multiple, or all callbacks from one of the Sly events.
 
-**eventName:** `String` Name of the event.
-**callback:** `Mixed` Callback function, or an array with callback functions to be removed. Omit to remove all callbacks.
+- **eventName:** `String` Name of the event.
+- **callback:** `Mixed` Callback function, or an array with callback functions to be removed. Omit to remove all callbacks.
 
 ---
 
