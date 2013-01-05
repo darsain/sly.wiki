@@ -1,5 +1,13 @@
 ## Beta
 
+**v0.13.0** - Touch and stuff.
+
+- Implemented touch events support.
+- Added `.slyTo()` and `.slideBy()` methods for non-item based navigations.
+- Added `.getPos()` and `.getRel()` methods for retrieving the current Sly state.
+- Fixed `.destroy()` method not resetting everything.
+- Minor speed optimization when removing `activeClass` from items.
+
 **v0.12.0** - Implemented callbacks, and some API changes.
 
 - New callbacks API providing better event driven interface than DOM events.
