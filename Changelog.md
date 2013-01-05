@@ -7,6 +7,7 @@
 - Removed `returnInstance` argument. It is being replaced by a proper `Sly` class call alternative.
 - Added `callbacksMap` argument to bind callbacks along with a plugin call before anything gets executed.
 - Options `keyboardNav` & `keyboardNavByPages` merged into `keyboardNavBy` with possible values: `items`, or `pages`.
+- New option `domEvents` that controls whether Sly triggers DOM events or not. Disabled by default.
 
 **v0.11.0** - Added navigation by clicking on scrollbar.
 
