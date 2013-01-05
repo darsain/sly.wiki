@@ -90,6 +90,8 @@ function (index) {
 
 *Note: Keyboard navigation will disable page scrolling with keyboard arrows in a correspondent sly direction.*
 
+**domEvents:** `default: 0` Enable DOM events if you wish to use them instead of Callbacks API (not recommended).
+
 ***
 
 ###### Classes
