@@ -1,10 +1,8 @@
-There is an event being triggered for almost any action sly does. All events are triggered on FRAME onto which the sly was applied to. You can bind these events via jQuery like so:
+There is an event being triggered for almost any action sly does. You can manage callbacks for these events with `.on()` and `.off()` methods (Callbacks API).
 
-```js
-$frame.on('sly:load', function (event, position, $items, relatives) {});
-```
+### Common arguments
 
-A lot of events receive the same objects as arguments: `position`, `$items`, and `relatives`.
+A lot of events receive the same type of objects as arguments: `position`, `$items`, and `relatives`.
 
 **position:** Object with information about a current SLIDEE position. Properties:
 
@@ -39,12 +37,12 @@ A lot of events receive the same objects as arguments: `position`, `$items`, and
 
 ## Events
 
-#### sly:load
+#### load
 
 Event triggered on first sly load, and after each **realod** method call.
 
 ```js
-$frame.on('sly:load', function (event, position, $items, relatives) { ... });
+sly.on('load', function (position, $items, relatives) { ... });
 ```
 
 **NOTE**: `position` argument in this event also contains an `old` property, specifying the position values before reload. The position object than looks like this:
@@ -66,17 +64,17 @@ $frame.on('sly:load', function (event, position, $items, relatives) { ... });
 
 ---
 
-#### sly:active
+#### active
 
 Event triggered when new item has been activated.
 
 ```js
-$frame.on('sly:active', function (event, $item) { ... });
+sly.on('active', function ($item) { ... });
 ```
 
 ---
 
-#### sly:moveStart
+#### moveStart
 
 Event triggered on every move start (animation start, or pressing a RMB on draggable elements). This event receives a special argument `dragging`, that can be:
 
@@ -85,22 +83,22 @@ Event triggered on every move start (animation start, or pressing a RMB on dragg
 - `undefined` when the move is not initiated by dragging.
 
 ```js
-$frame.on('sly:moveStart', function (event, position, $items, relatives, dragging) { ... });
+sly.on('moveStart', function (position, $items, relatives, dragging) { ... });
 ```
 
 ---
 
-#### sly:move
+#### move
 
 Event triggered on every frame of the animation, with a maximum frequency of 60 FPS.
 
 ```js
-$frame.on('sly:move', function (event, position, $items, relatives) { ... });
+sly.on('move', function (position, $items, relatives) { ... });
 ```
 
 ---
 
-#### sly:moveEnd
+#### moveEnd
 
 Event triggered on every move end (animation end, or releasing a RMB when dragging). This event receives a special argument `dragging`, that can be:
 
@@ -109,35 +107,57 @@ Event triggered on every move end (animation end, or releasing a RMB when draggi
 - `undefined` when the move was not initiated by dragging.
 
 ```js
-$frame.on('sly:moveEnd', function (event, position, $items, relatives, dragging) { ... });
+sly.on('moveEnd', function (position, $items, relatives, dragging) { ... });
 ```
 
 ---
 
-#### sly:cycleStart
+#### cycleStart
 
 Triggered on each cycle initialization, e.g. on sly load with cycling enabled, and every time you un-pause cycling by moving your mouse outside of the frame, or trigger the **cycle** method.
 
 ```js
-$frame.on('sly:cycleStart', function (event, position, $items, relatives) { ... });
+sly.on('cycleStart', function (position, $items, relatives) { ... });
 ```
 
 ---
 
-#### sly:cycle
+#### cycle
 
-Triggered on each cycle right after the animation starts. It is essentially an equivalent of `sly:moveStart` event, but triggered only when auto cycling.
+Triggered on each cycle right after the animation starts. It is essentially an equivalent of `moveStart` event, but triggered only when auto cycling.
 
 ```js
-$frame.on('sly:cycle', function (event, position, $items, relatives) { ... });
+sly.on('cycle', function (position, $items, relatives) { ... });
 ```
 
 ---
 
-#### sly:cyclePause
+#### cyclePause
 
 Triggered when cycling has been paused, whether it was by mouse hovering over the FRAME, or by **pause** method.
 
 ```js
-$frame.on('sly:cyclePause', function (event, position, $items, relatives) { ... });
+sly.on('cyclePause', function (position, $items, relatives) { ... });
 ```
+
+## DOM Events
+
+If you wish to use DOM events instead of the Callbacks API (not recommended), first of all you have to enable them with
+`domEvents` option. They are disabled by default, because they are slow, and ugly :)
+
+```js
+$('#frame').sly({
+	...
+	domEvents: 1,
+	...
+});
+```
+
+All DOM event names are prefixed with 'sly:', and triggered on FRAME. So binding a callback to `load` event would look
+like this:
+
+```js
+$('#frame').on('sly:load', function (event, position, $items, relatives) {});
+```
+
+Note that first argument in DOM event callback is always an Event object.
