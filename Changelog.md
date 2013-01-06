@@ -1,10 +1,10 @@
 ## Beta
 
-**v0.13.1** - Hot fix.
+**v0.13.1** :: *6th Jan 2013*
 
 - Fixed jQuery's `event.which` not normalizing click events in <IE9, which basically disabled activation of items by clicking on them.
 
-**v0.13.0** - Touch and stuff.
+**v0.13.0** :: *5th Jan 2013*
 
 - Implemented touch events support.
 - Added `.slyTo()` and `.slideBy()` methods for non-item based navigations.
@@ -12,7 +12,7 @@
 - Fixed `.destroy()` method not resetting everything.
 - Minor speed optimization when removing `activeClass` from items.
 
-**v0.12.0** - Implemented callbacks, and some API changes.
+**v0.12.0** :: *4th Jan 2013*
 
 - New callbacks API providing better event driven interface than DOM events.
 - New methods for callbacks API: `.on()` & `.off()`.
@@ -21,12 +21,14 @@
 - Options `keyboardNav` & `keyboardNavByPages` merged into `keyboardNavBy` with possible values: `items`, or `pages`.
 - New option `domEvents` that controls whether Sly triggers DOM events or not. Disabled by default.
 
-**v0.11.0** - Added navigation by clicking on scrollbar.
+**v0.11.0** :: *22nd Dec 2012*
 
+- Added navigation by clicking on scrollbar.
 - New option `clickBar` that enables this feature - disabled by default.
 
-**v0.10.0** - Minor plugin rewrite with huge performance improvements.
+**v0.10.0** :: *21st Dec 2012*
 
+- Minor plugin rewrite with huge performance improvements.
 - Implemented custom animation rendering with requestAnimationFrame (ditching jQuery.animate altogether).
 - Support for GPU accelerated animations in browsers that support it (using translateX/Y instead of absolute positioning).
 - Using tweesing instead of tweening animation when dragging scrollbar handle or SLIDEE.
@@ -36,15 +38,19 @@ Sly is now as smooth as possible!
 
 ![FPS before after](http://i.imgur.com/gx4RP.png)
 
-**v0.9.7** - Tweaks, bug fixes, and improved cycling API.
+**v0.9.7** :: *31st Oct 2012*
 
-**v0.9.6** - Added `.set()` method for changing options in runtime. Very limited though...
+- Tweaks, bug fixes, and improved cycling API.
 
-**v0.9.2-0.9.5** - Goofing around, tweaking and fixing.
+**v0.9.6** :: *19th Jul 2012*
 
-**v0.9.1** - Automatron!
+- Added `.set()` method for changing options in runtime. Very limited though...
 
-- Implemented automated cycling by *items* or *pages*. Hand full of new options with it.
-- New methods `.cycle()`, `.pause()`, and `.toggle()`.
+**v0.9.1-0.9.5** :: *13th Feb 2012* ~ *19th Jul 2012*
 
-**v0.9.0** - First public version.
+- Goofing around, tweaking and fixing.
+- Implemented automated cycling.
+
+**v0.9.0** :: *13th Feb 2012*
+
+- First public version.
