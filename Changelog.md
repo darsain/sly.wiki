@@ -2,7 +2,7 @@
 
 **v0.13.1** - Hot fix.
 
-- Fixed jQuery's `event.which` not normalizing click events in <IE9, which basically disabled activation of items.
+- Fixed jQuery's `event.which` not normalizing click events in <IE9, which basically disabled activation of items by clicking on them.
 
 **v0.13.0** - Touch and stuff.
 
