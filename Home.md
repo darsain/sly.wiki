@@ -64,7 +64,7 @@ var sly = new Sly(jQuery('#frame'));                 // jQuery object
 
 ## API documentation
 
-- [Markup](https://github.com/Darsain/sly/wiki/Markup) - how should the HTML look like
-- [Options](https://github.com/Darsain/sly/wiki/Options)
-- [Methods](https://github.com/Darsain/sly/wiki/Methods)
-- [Events](https://github.com/Darsain/sly/wiki/Events)
+- **[Markup](https://github.com/Darsain/sly/wiki/Markup) - how should the HTML look like**
+- **[Options](https://github.com/Darsain/sly/wiki/Options)**
+- **[Methods](https://github.com/Darsain/sly/wiki/Methods)**
+- **[Events](https://github.com/Darsain/sly/wiki/Events)**
