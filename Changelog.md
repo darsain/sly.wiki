@@ -1,5 +1,9 @@
 ## Beta
 
+**v0.13.1** - Hot fix.
+
+- Fixed jQuery's `event.which` not normalizing click events in <IE9, which basically disabled activation of items.
+
 **v0.13.0** - Touch and stuff.
 
 - Implemented touch events support.
