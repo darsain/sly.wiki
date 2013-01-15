@@ -1,4 +1,16 @@
+**v1.0.0-rc** :: *15th Jan 2013*
+
+- Option `drag` renamed to `dragging`. I'm sorry, ... my OCD.
+- Restructured repository.
+- Registered into Bower.
+- Added proper build system with grunt.
+
 ## Beta
+
+**v0.14.0** :: *15th Jan 2013*
+
+- Implemented [Parallax API](https://github.com/Darsain/sly/wiki/Parallax).
+- Increased path required for touch dragging initialization, so you can actually click items on touch devices when dragging is enabled.
 
 **v0.13.1** :: *6th Jan 2013*
 
