@@ -11,5 +11,5 @@ Parallax mode cannot be initiated via a jQuery call. You have to use Sly class.
 ## Features disabled in parallax mode
 
 - Item navigation (duh).
-- Pages bar.
+- Paging and pages bar.
 - Animated cycling.
