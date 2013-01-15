@@ -72,7 +72,7 @@ function (index) {
 
 **scrollBy:** `default: 0` Enable mouse scrolling by this many **pixels**, or (in item-based navigation) **items**.
 
-**drag:** `default: 0` Enable navigation by dragging the SLIDEE.
+**dragging:** `default: 0` Enable navigation by dragging the SLIDEE.
 
 **elasticBounds:** `default: 0` When dragging past limits, stretch them a little bit (like on smart-phones).
 
