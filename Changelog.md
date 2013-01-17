@@ -1,3 +1,12 @@
+**v1.0.0-rc.2** :: *17th Jan 2013*
+
+- Item's position object returned from `.getPos()` method in non-item based navigation now extended with item `size` property.
+
+**v1.0.0-rc.1** :: *17th Jan 2013*
+
+- Added `sly.jquery.json` for jQuery plugins registry.
+- Extended `.getPos()` method to accept `item` argument, and return the passed item's position object.
+
 **v1.0.0-rc** :: *15th Jan 2013*
 
 - Option `drag` renamed to `dragging`. I'm sorry, ... my OCD.
