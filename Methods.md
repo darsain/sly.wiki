@@ -43,10 +43,14 @@ The purpose if this method is to give you space to register callbacks to Sly eve
 #### getPos
 
 ```js
-sly.getPos();
+sly.getPos( [item] );
 ```
 
-Returns a position object:
+Returns a position object of a requested item, or a SLIDEE position object.
+
+- **item:** Index, DOM element, or a selector, based on a current navigation type.
+
+When `item` argument is omitted, it will return the current SLIDEE position object, which looks like this:
 
 ```
 {
@@ -54,6 +58,21 @@ Returns a position object:
 	dest: 300, // when in animation, this is the destination
 	min: 0,    // min position - i.e. start
 	max: 2000  // max position - i.e. end
+}
+```
+
+In non-item based navigation, you can pass a selector, DOM element, or a jQuery object with element present somewhere in SLIDEE.
+
+In item based navigation, item has to be a direct child of SLIDEE, and you can also pass just it's index, starting at **0** for a first item.
+
+The returned object of an item position looks like this:
+
+```
+{
+	start: 300, // item position from start of the frame
+	center: 0,  // item position in the center of the frame
+	end: 2000,  // item position in the end of the frame
+	size: 38    // size of an item in the correspondent sly direction
 }
 ```
 
