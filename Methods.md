@@ -28,7 +28,7 @@ $('#frame').sly('activate', 2);
 sly.init();
 ```
 
-Initiates Sly instance. Needed only when ignoring jQuery, and calling `Sly` class directly as documented in the [Introduction](https://github.com/Darsain/sly/wiki).
+Initiates Sly instance. Needed only when ignoring jQuery, and calling `Sly` class directly as documented in the [Calling](https://github.com/Darsain/sly/wiki/Calling).
 
 This method returns the very same object it was called on, so you can chain it right after the instance creation:
 
@@ -36,7 +36,7 @@ This method returns the very same object it was called on, so you can chain it r
 var sly = new Sly(frame, options, callbackMap).init();
 ```
 
-The purpose if this method is to give you space to register callbacks to Sly events before anything happens.
+The purpose of this method is to give you time to register callbacks without using `callbackMap` argument (i.e. with `.on()` and `.off()` methods) before anything happens.
 
 ---
 
@@ -46,7 +46,7 @@ The purpose if this method is to give you space to register callbacks to Sly eve
 sly.getPos( [item] );
 ```
 
-Returns a position object of a requested item, or a SLIDEE position object.
+Returns the position object of a SLIDEE, or a requested item.
 
 - **item:** Index, DOM element, or a selector, based on a current navigation type.
 
@@ -54,10 +54,11 @@ When `item` argument is omitted, it will return the current SLIDEE position obje
 
 ```
 {
-	cur: 100,  // current position
-	dest: 300, // when in animation, this is the destination
-	min: 0,    // min position - i.e. start
-	max: 2000  // max position - i.e. end
+	cur: 100,     // current position
+	dest: 300,    // when in animation, this is the destination
+	start: 0,     // min SLIDEE position - i.e. the start
+	center: 1000, // center SLIDEE position - i.e. the center
+	end: 2000     // max SLIDEE position - i.e. the end
 }
 ```
 
@@ -69,9 +70,9 @@ The returned object of an item position looks like this:
 
 ```
 {
-	start: 300, // item position from start of the frame
-	center: 0,  // item position in the center of the frame
-	end: 2000,  // item position in the end of the frame
+	start: 300, // item position when in the start of the frame
+	center: 0,  // item position when in the center of the frame
+	end: 2000,  // item position when in the end of the frame
 	size: 38    // size of an item in the correspondent sly direction
 }
 ```
@@ -84,7 +85,7 @@ The returned object of an item position looks like this:
 sly.getRel();
 ```
 
-Returns a relatives object. Some of the properties are relevant only in item-based navigation:
+Returns the relatives object. Some of the properties are relevant only in item-based navigation:
 
 ```
 {
@@ -279,43 +280,50 @@ Right now only a simple options can be updated (like `speed`, `cycleInterval`, c
 #### slideTo
 
 ```js
-sly.slideTo( position );
+sly.slideTo( position [, immediate ] );
 ```
 
 Animate SLIDEE to a specific position. In item based navigation, final position will be adjusted to snap items to edge/center of the frame.
 
 - **position:** `Integer` New SLIDEE position. It will be adjusted to fit within `pos.min` and `pos.max`.
+- **immediate:** `Boolean` When `true`, re-positioning will occur immediately without animation.
 
 ---
 
 #### slideBy
 
 ```js
-sly.slideBy( delta );
+sly.slideBy( delta [, immediate ] );
 ```
 
 Animate SLIDEE by an amount of pixels. In item based navigation, final position will be adjusted to snap items to edge/center of the frame.
 
 - **delta:** `Integer` New SLIDEE position. Negative animates towards the beginning, positive towards the end. The final position will be adjusted to fit within `pos.min` and `pos.max`.
+- **immediate:** `Boolean` When `true`, re-positioning will occur immediately without animation.
 
 ---
 
 #### toCenter
 
 ```js
-sly.toCenter( [ target ] );
+sly.toCenter( [ target ] [, immediate ] );
 ```
 
 Positions **target** to the center of a visible FRAME. When no **target** is passed, the whole SLIDEE will be used.
 
 **target:** In item based navigation, it can be an item index, or an item DOM element. When no **itemNav** is enabled, it can be a selector or a DOM element of anything inside of SLIDEE.
+- **immediate:** `Boolean` When `true`, re-positioning will occur immediately without animation.
 
 Examples:
 
 ```js
+// Universal
+sly.toCenter(); // Position whole SLIDEE to the center
+sly.toCenter(true); // Position whole SLIDEE to the center, immediately
+
 // Item based navigation
 sly.toCenter(2); // Position 3rd item in SLIDEE to the center
-sly.toCenter($items.eq(1)); // Position 2nd item in SLIDEE to the center
+sly.toCenter($items.eq(1), true); // Position 2nd item in SLIDEE immediately to the center
 
 // Non item based content
 sly.toCenter('h2'); // Position first H2 element in SLIDEEto the center
@@ -328,21 +336,23 @@ sly.toCenter($2ndHeader); // Position second H2 element in SLIDEE to the center
 #### toStart
 
 ```js
-sly.toStart( [ target ] );
+sly.toStart( [ target ] [, immediate ] );
 ```
 
 Animates target to the start of a visible frame. Doesn't work for items when any type of centered item navigation is used, but you can still use it to go to the start of the SLIDEE.
 
 **target:** In item based navigation, it can be an item index, or an item DOM element. When no **itemNav** is enabled, it can be a selector or a DOM element of anything inside of SLIDEE.
+- **immediate:** `Boolean` When `true`, re-positioning will occur immediately without animation.
 
 ---
 
 #### toEnd
 
 ```js
-sly.toEnd( [ target ] );
+sly.toEnd( [ target ] [, immediate ] );
 ```
 
 Animates target to the end of a visible frame. Doesn't work for items when any type of centered item navigation is used, but you can still use it to go to the start of the SLIDEE.
 
 - **target:** In item based navigation, it can be an item index, or an item DOM element. When no **itemNav** is enabled, it can be a selector or a DOM element of anything inside of SLIDEE.
+- **immediate:** `Boolean` When `true`, re-positioning will occur immediately without animation.
