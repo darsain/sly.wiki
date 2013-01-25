@@ -1,3 +1,13 @@
+**v1.0.0-rc.4** :: *25th Jan 2013*
+
+- Fixed animated cycling broken in previous version. Whoops.
+
+**v1.0.0-rc.3** :: *25th Jan 2013*
+
+- Bug fixes.
+- Position object min/max property names renamed to start/end.
+- Implemented `immediate` boolean argument for positioning methods. When `true`, SLIDEE will be re-positioned without animation.
+
 **v1.0.0-rc.2** :: *17th Jan 2013*
 
 - Item's position object returned from `.getPos()` method in non-item based navigation now extended with item `size` property.
