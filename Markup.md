@@ -37,5 +37,5 @@ But the actual tags are not enforced. Dividitis is not discriminated :)
 Check the **forceCentered** horizontal examples in demo page. Also, the **nextPage** & **prevPage** methods in this case do the exact same thing as **next** & **prev** methods.
 
 + When margin of a first item (`margin-top` for vertical, `margin-left` for horizontal) is `0`, the last margin of last item is ignored,
-and SLIDEE wont go past the last item border-box. Thats so you don't have to fix last item margins with `li:last-child { margin-right: 0; }`, or class on last child to support older
-browsers when you want only spaces between items, but not between first/last item and a SLIDEE border.
+and SLIDEE won't go past the last item border-box. That's so you don't have to fix last item margins with `li:last-child { margin-right: 0; }`, or class on last child to support older
+browsers when you want only spaces between items, but not between first/last item and a FRAME border.
