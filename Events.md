@@ -8,10 +8,10 @@ A lot of events receive the same type of objects as arguments: `position`, `$ite
 
 ```js
 {
-	cur: 200,  // current SLIDEE position
-	dest: 300, // when in animation, this is the destination
-	max: 4000, // maximum limit for SLIDEE position
-	min: 0     // minimum limit for SLIDEE position
+	cur: 200,  // Current SLIDEE position.
+	dest: 300, // When in animation, this is the destination.
+	end: 4000, // Max SLIDEE position - SLIDEE is at the end.
+	start: 0   // Min SLIDEE position - SLIDEE is at the start.
 }
 ```
 
@@ -21,17 +21,17 @@ A lot of events receive the same type of objects as arguments: `position`, `$ite
 
 ```js
 {
-	activeItem: 3,    // current active item index
-	activePage: 0,    // current active page index
-	firstItem: 0,     // first completely visible item in a FRAME
-	centerItem: 2,    // item lying in the center of a visible FRAME
-	lastItem: 4,      // last completely visible item in a FRAME
-	frameSize: 940,   // FRAME size in a direction of a current sly
-	sbSize: 940,      // scrollbar size in a direction of a current sly
-	handleSize: 157,  // scrollbar handle size in a direction of a current sly
-	items: 30,        // number of items
-	pages: 6,         // number of pages
-	slideeSize: 5640  // SLIDEE size in a direction of a current sly
+	activeItem: 3,    // Current active item index.
+	activePage: 0,    // Current active page index.
+	firstItem: 0,     // First completely visible item in a FRAME.
+	centerItem: 2,    // Item lying in the center of a visible FRAME.
+	lastItem: 4,      // Last completely visible item in a FRAME.
+	frameSize: 940,   // FRAME size in a direction of a current sly.
+	sbSize: 940,      // Scrollbar size in a direction of a current sly.
+	handleSize: 157,  // Scrollbar handle size in a direction of a current sly.
+	items: 30,        // Number of items.
+	pages: 6,         // Number of pages.
+	slideeSize: 5640  // SLIDEE size in a direction of a current sly.
 }
 ```
 
@@ -51,13 +51,13 @@ sly.on('load', function (position, $items, relatives) { ... });
 {
 	cur: 100,
 	dest: 100,
-	max: 120,
-	min: 0,
+	end: 120,
+	start: 0,
 	old: {
 		cur: 100,
 		dest: 100,
-		max: 100,
-		min: 0
+		end: 100,
+		start: 0
 	}
 }
 ```
@@ -74,16 +74,12 @@ sly.on('active', function ($item) { ... });
 
 ---
 
-#### moveStart
+#### change
 
-Event triggered on every move start (animation start, or pressing a RMB on draggable elements). This event receives a special argument `dragging`, that can be:
-
-- `handle` when user is dragging a scrollbar handle.
-- `slidee` when user is dragging a SLIDEE.
-- `undefined` when the move is not initiated by dragging.
+Event triggered whenever a new position change has been requested. When dragging scrollbar handle or SLIDEE, this event is being triggered on each mouse move.
 
 ```js
-sly.on('moveStart', function (position, $items, relatives, dragging) { ... });
+sly.on('change', function (position, $items, relatives) { ... });
 ```
 
 ---
@@ -98,16 +94,22 @@ sly.on('move', function (position, $items, relatives) { ... });
 
 ---
 
-#### moveEnd
+#### moveStart
 
-Event triggered on every move end (animation end, or releasing a RMB when dragging). This event receives a special argument `dragging`, that can be:
-
-- `handle` when user was dragging a scrollbar handle.
-- `slidee` when user was dragging a SLIDEE.
-- `undefined` when the move was not initiated by dragging.
+Event triggered on every move start (animation start, or pressing a RMB on draggable elements).
 
 ```js
-sly.on('moveEnd', function (position, $items, relatives, dragging) { ... });
+sly.on('moveStart', function (position, $items, relatives) { ... });
+```
+
+---
+
+#### moveEnd
+
+Event triggered on every move end (animation end, or releasing a RMB when dragging).
+
+```js
+sly.on('moveEnd', function (position, $items, relatives) { ... });
 ```
 
 ---
@@ -142,8 +144,7 @@ sly.on('cyclePause', function (position, $items, relatives) { ... });
 
 ## DOM Events
 
-If you wish to use DOM events instead of the Callbacks API (not recommended), first of all you have to enable them with
-`domEvents` option. They are disabled by default, because they are slow, and ugly :)
+If you wish to use DOM events instead of the Callbacks API (not recommended), first of all you have to enable them with `domEvents` option. They are disabled by default, because they are slow, and ugly :)
 
 ```js
 $('#frame').sly({
@@ -153,8 +154,7 @@ $('#frame').sly({
 });
 ```
 
-All DOM event names are prefixed with 'sly:', and triggered on FRAME. So binding a callback to `load` event would look
-like this:
+All DOM event names are prefixed with 'sly:', and triggered on FRAME. So binding a callback to `load` event would look like this:
 
 ```js
 $('#frame').on('sly:load', function (event, position, $items, relatives) {});
