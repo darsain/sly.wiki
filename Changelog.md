@@ -1,12 +1,17 @@
+**v1.0.0-rc.5** :: *27th Jan 2013*
+
+- Smarter division into pages for item based navigations.
+- Bug fixes.
+
 **v1.0.0-rc.4** :: *25th Jan 2013*
 
 - Fixed animated cycling broken in previous version. Whoops.
 
 **v1.0.0-rc.3** :: *25th Jan 2013*
 
-- Bug fixes.
 - Position object min/max property names renamed to start/end.
 - Implemented `immediate` boolean argument for positioning methods. When `true`, SLIDEE will be re-positioned without animation.
+- Bug fixes.
 
 **v1.0.0-rc.2** :: *17th Jan 2013*
 
