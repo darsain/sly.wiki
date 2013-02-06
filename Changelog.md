@@ -1,3 +1,20 @@
+### Release candidates
+
+---
+
+**1.0.0-rc.6** :: *6th Feb 2013*
+
+Well, this is embarrassing. It turns out, translateX/Y on its own doesn't trigger GPU acceleration. Which means that
+improvements in **0.10.0** were so awesome that it looked like it did anyway :) Changes made in this release:
+
+- Finally enabling GPU acceleration in browsers that support it.
+- Sets correct required properties on init.
+- Minor bug fix in IE8 and lower.
+
+This is the difference in cost of repaints when Sly is animating an area with 1080p resolution full of images.
+
+![Repaints before after](http://i.imgur.com/nk5EhNF.png)
+
 **1.0.0-rc.5** :: *27th Jan 2013*
 
 - Smarter division into pages for item based navigations.
@@ -29,7 +46,9 @@
 - Registered into Bower.
 - Added proper build system with grunt.
 
-## Beta
+### Beta
+
+---
 
 **0.14.0** :: *15th Jan 2013*
 
@@ -70,7 +89,7 @@
 - Using tweesing instead of tweening animation when dragging scrollbar handle or SLIDEE.
 - New option `syncFactor` controlling handle => SLIDEE synchronization tweesing speed.
 
-Sly is now as smooth as possible!
+Sly is now super smooth!
 
 ![FPS before after](http://i.imgur.com/gx4RP.png)
 
