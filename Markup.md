@@ -2,9 +2,9 @@
 
 Sly is being applied to a FRAME. SLIDEE is a first child of a FRAME. The content/items are than inside of a SLIDEE.
 
-FRAME should have **no padding** in a corresponding sly direction (padding left & right for horizontal, and padding top & bottom for vertical navigation), and SLIDEE should have **no margin** in a corresponded sly direction (margin left & right for horizontal, and margin top & bottom for vertical navigation). You can apply padding to SLIDEE, or margins to items (sly accounts for this), but do not use any other units than **pixels**, or you'll bork things.
+FRAME should have **no padding** in a corresponding sly direction (padding left & right for horizontal, and padding top & bottom for vertical navigation), and SLIDEE should have **no margin** in a corresponded sly direction (no margin left & right in horizontal, and no margin top & bottom in vertical mode). You can apply padding to SLIDEE, or margins to items (sly accounts for this), but do not use any other units than **pixels**, or you'll bork things.
 
-If you are not using one of the item based navigation types, the content can be anything:
+In non-item based navigation, the content can be anything:
 
 ```html
 <div id="frame">
@@ -28,6 +28,16 @@ Otherwise in item-based navigation, you need a strict list of items, like:
 ```
 
 But the actual tags are not enforced. Dividitis is not discriminated :)
+
+### Horizontal non-item based navigation!
+
+In item based navigation, Sly re-sizes the SLIDEE to contain all of the items in it. In non-item based navigation, this doesn't happen. Content in such navigation can be anything of any layout, therefore Sly has no way of determining the final width of a SLIDEE.
+
+This is not a problem in vertical mode, as SLIDEE fills the width of it's parent (FRAME), and than naturally adjusts it's height according to the content in it.
+
+However, in horizontal non-item based navigation, you have to set the size (width) of the SLIDEE manually, otherwise SLIDEE size will always equal FRAME size, which means that there is nowhere to scroll.
+
+I myself don't see a use case for this, but there has been a "bug reports" of this behavior, so I'm documenting it in here.
 
 ## Notable behaviors
 
