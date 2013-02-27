@@ -52,7 +52,7 @@ However, in horizontal non-item based navigation (`itemNav: 0`), you have to set
 
 ## Scroll bar
 
-The markup for a scroll bar is similar. You have an element that represents scroll bar, and a handle is than its first child (doesn't have to have any class):
+The markup for a scroll bar is similar. You have an element that represents a scroll bar, and the handle is than its first child (doesn't have to have any class):
 
 ```html
 <div id="scrollbar">
