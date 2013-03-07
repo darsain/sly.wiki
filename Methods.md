@@ -120,12 +120,13 @@ Activates an item, and depending on a navigation type, repositions it. Irrelevan
 #### activatePage
 
 ```js
-sly.activatePage( index );
+sly.activatePage( index [, immediate ] );
 ```
 
 Activate a page.
 
 - **index:** Index of a page that should be activated, starting at 0.
+- **immediate:** Boolean value whether to re-position immediately without animation.
 
 ---
 
@@ -216,7 +217,7 @@ Activates previous page. When **forceCentered** navigation is used, this is a me
 #### on
 
 ```js
-sly.on(eventName, callback);
+sly.on( eventName, callback );
 ```
 
 Registers a callback to one of the Sly events. All available events and arguments they receive can be found in the [Events documentation](https://github.com/Darsain/sly/wiki/Events).
@@ -240,7 +241,7 @@ Binds one callback to `load` event, and two callbacks to `move` event.
 #### off
 
 ```js
-sly.off(eventName [, callback ]);
+sly.off( eventName [, callback ] );
 ```
 
 Removes one, multiple, or all callbacks from one of the Sly events.
@@ -263,7 +264,7 @@ Reloads `sly` instance. Call it if any change has happened to SLIDEE content, li
 #### set
 
 ```js
-sly.set( [ propertyName/object [, value ] ] );
+sly.set( name [, value ] );
 ```
 
 Updates one, or multiple values in an options object.
