@@ -108,12 +108,13 @@ Returns the relatives object. Some of the properties are relevant only in item-b
 #### activate
 
 ```js
-sly.activate( item );
+sly.activate( item [, immediate ] );
 ```
 
 Activates an item, and depending on a navigation type, repositions it. Irrelevant in non-item based navigation.
 
 - **item:** Index or DOM element of an item in SLIDEE that should be activated. Items index starts at 0.
+- **immediate:** Boolean value whether to re-position immediately without animation.
 
 ---
 
