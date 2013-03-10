@@ -11,7 +11,7 @@ improvements in **0.10.0** were so awesome that it looked like it did anyway :) 
 - Sets correct required properties on init.
 - Minor bug fix in IE8 and lower.
 
-This is the difference in cost of repaints when Sly is animating an area with 1080p resolution full of images.
+This is the difference in repaint times when Sly is animating an area with 1080p resolution full of images.
 
 ![Repaints before after](http://i.imgur.com/nk5EhNF.png)
 
