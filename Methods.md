@@ -43,39 +43,25 @@ The purpose of this method is to give you time to register callbacks without usi
 #### getPos
 
 ```js
-sly.getPos( [item] );
+sly.getPos( item );
 ```
 
-Returns the a position object of requested item.
+Returns the position object of a requested item.
 
-- **item:** Index, DOM element, or a selector, based on a current navigation type.
+- **item:** In non-item based navigation, it can be DOM element, or selector for any item inside SLIDEE. In item based navigation, it can also be an index of item in SLIDEE starting at 0.
 
-When `item` argument is omitted, it will return the current SLIDEE position object, which looks like this:
-
-```
-{
-	cur: 100,     // current position
-	dest: 300,    // when in animation, this is the destination
-	start: 0,     // min SLIDEE position - i.e. the start
-	center: 1000, // center SLIDEE position - i.e. the center
-	end: 2000     // max SLIDEE position - i.e. the end
-}
-```
-
-In non-item based navigation, you can pass a selector, DOM element, or a jQuery object with element present somewhere in SLIDEE.
-
-In item based navigation, item has to be a direct child of SLIDEE, and you can also pass just it's index, starting at **0** for a first item.
-
-The returned object of an item position looks like this:
+The item position object looks like this:
 
 ```
 {
-	start: 300, // item position when in the start of the frame
-	center: 0,  // item position when in the center of the frame
-	end: 2000,  // item position when in the end of the frame
-	size: 38    // size of an item in the correspondent sly direction
+	start: 100,  // Start position inside of the FRAME.
+	center: 300, // Center position inside of the FRAME.
+	end: 700,    // End position inside of the FRAME.
+	size: 150    // Size in the current Sly direction.
 }
 ```
+
+You can use the start, center, or end properties to animate the item to the start, center, or end of the frame.
 
 ---
 
