@@ -5,7 +5,7 @@ Sly has a bunch of very useful methods that provide almost any functionality req
 var sly = $('#frame').sly(options).data('sly');
 
 // Creating a Sly instance manually, and storing it in a variable
-var sly = new Sly($('#frame'), options).init(); // Has to be initiated
+var sly = new Sly('#frame', options).init(); // Has to be initiated
 ```
 
 You can than call all methods directly on a Sly object.
