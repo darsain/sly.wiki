@@ -46,7 +46,7 @@ The purpose of this method is to give you time to register callbacks without usi
 sly.getPos( [item] );
 ```
 
-Returns the position object of a SLIDEE, or a requested item.
+Returns the a position object of requested item.
 
 - **item:** Index, DOM element, or a selector, based on a current navigation type.
 
