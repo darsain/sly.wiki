@@ -1,4 +1,4 @@
-![Terminology](http://i.imgur.com/A5n5iMy.png)
+![Terminology](http://i.imgur.com/n3EmkOH.png)
 
 **Terminology:** Sly is being applied to a **FRAME**. **SLIDEE** is a first child of a **FRAME**. The content/items are than inside of a **SLIDEE**.
 
