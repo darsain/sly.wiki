@@ -75,6 +75,6 @@ In other words, if you enable horizontal mode, scroll bar element should have no
 
 + When using item based navigation, you can go wild with your items. Each one can be of different size, and have different margins & paddings. Sly is smart, and can figure it out :)
 
-+ When **forceCentered** item navigation is used, every item is considered to be a separate page. That's so the pages bar could render page button for each item. Also, the **nextPage** & **prevPage** methods & buttons in this case do the exact same thing as **next** & **prev** methods & buttons.
++ When **forceCentered** item navigation is used, every item is considered to be a separate page. That's because pages in this context don't make sense, so Sly creates a page button for each item instead. Also, the **nextPage** & **prevPage** methods & buttons in this case do the exact same thing as **next** & **prev** methods & buttons.
 
 + When margin of a first item (`margin-top` for vertical, `margin-left` for horizontal) is `0`, the last margin of last item is ignored, and SLIDEE won't go past the last item border-box. That's so you don't have to fix last item margins with `li:last-child { margin-right: 0; }`, or a custom `.last-item` class to support older browsers when you want only spaces between items, but not between first/last item and a FRAME border.
