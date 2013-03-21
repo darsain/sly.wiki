@@ -1,6 +1,7 @@
 - **[Markup](https://github.com/Darsain/sly/wiki/Markup)** - how should the HTML look like
 - **[Calling](https://github.com/Darsain/sly/wiki/Calling)** - how to call Sly
 - **[Options](https://github.com/Darsain/sly/wiki/Options)**
+- **[Properties](https://github.com/Darsain/sly/wiki/Properties)**
 - **[Methods](https://github.com/Darsain/sly/wiki/Methods)**
 - **[Events](https://github.com/Darsain/sly/wiki/Events)**
 - **[Parallax](https://github.com/Darsain/sly/wiki/Parallax)**
