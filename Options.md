@@ -462,3 +462,25 @@ Class added to buttons when they are disabled.
 Buttons are being disabled when there would be no action after pressing them. For example: the previous item button when the very first item is activated.
 
 If a button is a `<button>` or `<input>` element, it will also be marked with `disabled="disabled"` attribute.
+
+---
+
+# Modifying default options
+
+---
+
+All default options are stored in the `Sly.defaults` object. You can modify them simply by:
+
+```js
+Sly.defaults.speed = 300;
+Sly.defaults.smart = 1;
+```
+
+Or you can make it easier with jQuery.extend:
+
+```js
+jQuery.extend(Sly.defaults, {
+	speed: 300,
+	smart: 1
+});
+```
