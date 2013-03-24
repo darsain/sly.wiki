@@ -1,40 +1,12 @@
-## Calling with jQuery
+## Calling new Sly class
+
+When you want to have a direct access to all methods and complete control over Sly:
 
 ```js
-$('#frame').sly( [ options [, callbackMap ] ] );
+var sly = new Sly( frame, options [, callbackMap ] );
 ```
 
-### [ options ]
-
-Object with sly options. All options are detailed in the [Options Wiki page](https://github.com/Darsain/sly/wiki/Options).
-
-### [ callbackMap ]
-
-Object with functions that should be bound to callbacks before anything happens. Example:
-
-```js
-$('#frame').sly(options, {
-	load: function (position, $items, relatives) {},
-	move: [
-		function (position, $items, relatives) {},
-		function (position, $items, relatives) {}
-	]
-});
-```
-
-This example will bind one function to `load` event, and two functions to `move` event.
-
-To see all available events and arguments they receive, head over to [Callbacks & DOM Events documentation](https://github.com/Darsain/sly/wiki/Callbacks-&-DOM-Events).
-
-## Calling directly Sly class
-
-When you want a complete control over Sly, and have direct access to all methods, you can create and save a new Sly instance yourself.
-
-```js
-var sly = new Sly(frame, options, callbackMap);
-```
-
-New instance has to be than initiated. That is to give you time to bind callbacks before anything happens.
+New instance has to be than initiated. That is to give you time to bind callbacks before anything happens. For example, if you want to register callbacks, but don't want to use `callbackMap`.
 
 ```js
 sly.init();
@@ -53,11 +25,82 @@ sly.activate(1); // Activates 2nd element
 sly.reload();    // Reload Sly
 ```
 
+---
+
 ### frame
 
-Argument can be a raw or a jQuery wrapped DOM element. Examples:
+Type: `Mixed`
+
+Argument can be a selector, DOM element, or jQuery object containing an element. Examples:
 
 ```js
+var sly = new Sly('#frame');                         // selector
 var sly = new Sly(document.getElementById('frame')); // DOM element
 var sly = new Sly(jQuery('#frame'));                 // jQuery object
 ```
+
+---
+
+### options
+
+Type: `Object`
+
+Object with Sly options. All options are documented in the [Options Wiki page](https://github.com/Darsain/sly/wiki/Options).
+
+---
+
+### [ callbackMap ]
+
+Type: `Object`
+
+Map with callbacks that should be registered to Sly events before Sly gets initiated. Example:
+
+```js
+var sly = new Sly(frame, options, {
+	load: function () {},
+	move: [
+		function () {},
+		function () {}
+	]
+});
+```
+
+This will bind one function to `load` event, and two functions to `move` event.
+
+To see all available Sly events, head over to [Events documentation](https://github.com/Darsain/sly/wiki/Events).
+
+## Calling via jQuery proxy
+
+```js
+$('#frame').sly( [ options [, callbackMap ] ] );
+```
+
+---
+
+### [ options ]
+
+Type: `Object`
+
+Object with sly options. All options are documented in the [Options Wiki page](https://github.com/Darsain/sly/wiki/Options).
+
+---
+
+### [ callbackMap ]
+
+Type: `Object`
+
+Map with callbacks that should be registered to Sly events before Sly gets initiated. Example:
+
+```js
+$('#frame').sly(options, {
+	load: function () {},
+	move: [
+		function () {},
+		function () {}
+	]
+});
+```
+
+This will bind one function to `load` event, and two functions to `move` event.
+
+To see all available Sly events, head over to [Events documentation](https://github.com/Darsain/sly/wiki/Events).
