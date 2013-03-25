@@ -2,6 +2,7 @@
 
 - Quite a hand full of bug fixes.
 - **itemNav** split to multiple options to provide more control.
+- New options **activateOn** & **activatePageOn** for more control over item/pages activation.
 - **dragging** split to **mouseDragging** & **touchDragging** to provide more control.
 - New options **releaseSwing** & **swingSpeed** for dragging navigation.
 - Some option name changes for better semantics.
@@ -13,6 +14,8 @@
 - New item manipulation methods `.add()`, `.remove()`, `.moveAfter()`, and `.moveBefore()`.
 - Exposed a lot of Sly object properties, now documented on [Properties page](https://github.com/Darsain/sly/wiki/Properties).
 - Event callback arguments API change.
+- New option **itemSelector**.
+- `new Sly()` now accepts selector as 1st argument.
 
 ### Release candidates
 
