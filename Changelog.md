@@ -1,3 +1,19 @@
+**1.0.0** :: *24th Mar 2013*
+
+- Quite a hand full of bug fixes.
+- **itemNav** split to multiple options to provide more control.
+- **dragging** split to **mouseDragging** & **touchDragging** to provide more control.
+- New options **releaseSwing** & **swingSpeed** for dragging navigation.
+- Some option name changes for better semantics.
+- `.cycle()` method changed to `.resume()`.
+- `cycleStart` & `cyclePause` events renamed to `resume` & `pause`.
+- Implemented continuous movement navigation type.
+- New methods `.moveBy()` & `.stop()` for controlling the continuous movement.
+- New button options `forward` & `backward` utilizing the continuous movement.
+- New item manipulation methods `.add()`, `.remove()`, `.moveAfter()`, and `.moveBefore()`.
+- Exposed a lot of Sly object properties, now documented on [Properties page](https://github.com/Darsain/sly/wiki/Properties).
+- Event callback arguments API change.
+
 ### Release candidates
 
 ---
