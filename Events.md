@@ -1,51 +1,37 @@
-There is an event being triggered for almost any action sly does. You can manage callbacks for these events with `.on()` and `.off()` methods (Callbacks API).
+You can register callbacks to Sly events with `.on()` and `.off()` methods [documented here](https://github.com/Darsain/sly/wiki/Methods#on).
 
-### Common arguments
+## Common arguments
 
-A lot of events receive the same type of objects as arguments: `position`, `$items`, and `relatives`.
+#### this
 
-**position:** Object with information about a current SLIDEE position. Properties:
+The `this` value in all callbacks is the sly object triggering the event. With it you have access to all [Sly object properties](https://github.com/Darsain/sly/wiki/Properties).
 
-```js
-{
-	cur: 200,  // Current SLIDEE position.
-	dest: 300, // When in animation, this is the destination.
-	end: 4000, // Max SLIDEE position - SLIDEE is at the end.
-	start: 0   // Min SLIDEE position - SLIDEE is at the start.
-}
-```
+#### 1st argument
 
-**$items:** jQuery wrapped array of items. Empty when non-item based navigation is used.
+All callbacks receive the event name as the first argument.
 
-**relatives:** This object provides indexes of items in SLIDEE relative to a visible view of a FRAME, as well as a bunch of other useful info. Properties:
+---
+
+Example:
 
 ```js
-{
-	activeItem: 3,    // Current active item index.
-	activePage: 0,    // Current active page index.
-	firstItem: 0,     // First completely visible item in a FRAME.
-	centerItem: 2,    // Item lying in the center of a visible FRAME.
-	lastItem: 4,      // Last completely visible item in a FRAME.
-	frameSize: 940,   // FRAME size in a direction of a current sly.
-	sbSize: 940,      // Scrollbar size in a direction of a current sly.
-	handleSize: 157,  // Scrollbar handle size in a direction of a current sly.
-	items: 30,        // Number of items.
-	pages: 6,         // Number of pages.
-	slideeSize: 5640  // SLIDEE size in a direction of a current sly.
-}
+sly.on('load', function (eventName) {
+	console.log(eventName); // 'load'
+	console.log(this.pos);  // Sly position object
+});
 ```
 
 ## Events
 
-#### load
+### load
 
-Event triggered on first sly load, and after each **realod** method call.
+Event triggered on first sly load, and on each `.realod()` method call.
 
-```js
-sly.on('load', function (position, $items, relatives) { ... });
-```
+Callback arguments:
 
-**NOTE**: `position` argument in this event also contains an `old` property, specifying the position values before reload. The position object than looks like this:
+1. **eventName** `String` Event name.
+
+**NOTE**: The  `sly.pos` or `this.pos` object in this event also contains an `old` property, containing the position object as it was before the reload. The position object than looks like this:
 
 ```js
 {
@@ -64,100 +50,94 @@ sly.on('load', function (position, $items, relatives) { ... });
 
 ---
 
-#### active
+### active
 
 Event triggered when new item has been activated.
 
-```js
-sly.on('active', function ($item) { ... });
-```
+Callback arguments:
+
+1. **eventName** `String` Event name.
+2. **itemIndex** `Int` Index of activated item.
 
 ---
 
-#### change
+### activePage
 
-Event triggered whenever a new position change has been requested. When dragging scrollbar handle or SLIDEE, this event is being triggered on each mouse move.
+Event triggered when new page has been activated, or Sly arrived at it while scrolling.
 
-```js
-sly.on('change', function (position, $items, relatives) { ... });
-```
+Callback arguments:
 
----
-
-#### move
-
-Event triggered on every frame of the animation, with a maximum frequency of 60 FPS.
-
-```js
-sly.on('move', function (position, $items, relatives) { ... });
-```
+1. **eventName** `String` Event name.
+2. **pageIndex** `Int` Index of activated page.
 
 ---
 
-#### moveStart
+### change
 
-Event triggered on every move start (animation start, or pressing a RMB on draggable elements).
+Event triggered whenever a new position change has been requested. That means that when you call `.slideTo(newPos)` it will trigger one `change` event right before the animation starts.
 
-```js
-sly.on('moveStart', function (position, $items, relatives) { ... });
-```
+Callback arguments:
 
----
+1. **eventName** `String` Event name.
 
-#### moveEnd
-
-Event triggered on every move end (animation end, or releasing a RMB when dragging).
-
-```js
-sly.on('moveEnd', function (position, $items, relatives) { ... });
-```
+**Note!:** When dragging a scrollbar handle or a SLIDEE, this event is being triggered on each mouse move, which is quite often.
 
 ---
 
-#### cycleStart
+### move
 
-Triggered on each cycle initialization, e.g. on sly load with cycling enabled, and every time you un-pause cycling by moving your mouse outside of the frame, or trigger the **cycle** method.
+Event triggered on every frame of the animation. Animations are chained to requestAnimationFrame, so the frequency of this event when Sly is in animation is 60 FPS.
 
-```js
-sly.on('cycleStart', function (position, $items, relatives) { ... });
-```
+Callback arguments:
 
----
-
-#### cycle
-
-Triggered on each cycle right after the animation starts. It is essentially an equivalent of `moveStart` event, but triggered only when auto cycling.
-
-```js
-sly.on('cycle', function (position, $items, relatives) { ... });
-```
+1. **eventName** `String` Event name.
 
 ---
 
-#### cyclePause
+### moveStart
 
-Triggered when cycling has been paused, whether it was by mouse hovering over the FRAME, or by **pause** method.
+Event triggered on start of every animation or dragging.
 
-```js
-sly.on('cyclePause', function (position, $items, relatives) { ... });
-```
+Callback arguments:
 
-## DOM Events
+1. **eventName** `String` Event name.
 
-If you wish to use DOM events instead of the Callbacks API (not recommended), first of all you have to enable them with `domEvents` option. They are disabled by default, because they are slow, and ugly :)
+---
 
-```js
-$('#frame').sly({
-	...
-	domEvents: 1,
-	...
-});
-```
+### moveEnd
 
-All DOM event names are prefixed with 'sly:', and triggered on FRAME. So binding a callback to `load` event would look like this:
+Event triggered on end of every animation or dragging.
 
-```js
-$('#frame').on('sly:load', function (event, position, $items, relatives) {});
-```
+Callback arguments:
 
-Note that first argument in DOM event callback is always an Event object.
+1. **eventName** `String` Event name.
+
+---
+
+### pause
+
+Triggered when cycling has been paused. That includes `pauseOnHover` functionality.
+
+Callback arguments:
+
+1. **eventName** `String` Event name.
+
+---
+
+### resume
+
+Triggered when cycling has been resumed.
+
+Callback arguments:
+
+1. **eventName** `String` Event name.
+
+---
+
+### cycle
+
+Triggered on each cycle tick.
+
+Callback arguments:
+
+1. **eventName** `String` Event name.
