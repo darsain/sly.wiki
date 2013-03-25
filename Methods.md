@@ -280,6 +280,8 @@ sly.toggle();
 
 Starts when paused, or pauses when cycling.
 
+---
+
 ### set
 
 ```js
