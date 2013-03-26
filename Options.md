@@ -7,7 +7,7 @@ By default, everything is disabled. Initiating Sly with all default options will
 Type: `Boolean`
 Default: `false`
 
-Enables horizontal mode.
+Switches to horizontal mode.
 
 ---
 
