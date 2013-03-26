@@ -1,4 +1,95 @@
+All default options are stored in the `Sly.defaults` object. You can modify them simply by:
+
+```js
+Sly.defaults.speed = 300;
+Sly.defaults.smart = 1;
+```
+
+Or you can make it easier with jQuery.extend:
+
+```js
+jQuery.extend(Sly.defaults, {
+	speed: 300,
+	smart: 1
+});
+```
+
 By default, everything is disabled. Initiating Sly with all default options will leave you with a dead FRAME that doesn't do anything.
+
+## Quick reference
+
+Sly call with all default options as defined in the source.
+
+```js
+var frame = new Sly('#frame', {
+	horizontal: 0, // Switch to horizontal mode.
+
+	// Item based navigation
+	itemNav:      null, // Item navigation type. Can be: 'basic', 'centered', 'forceCentered'.
+	itemSelector: null, // Select only items that match this selector.
+	smart:        0,    // Repositions the activated item to help with further navigation.
+	activateOn:   null, // Activate an item on this event. Can be: 'click', 'mouseenter', ...
+	activateMiddle: 0,  // Always activate the item in the middle of the FRAME. forceCentered only.
+
+	// Scrolling
+	scrollSource: null, // Element for catching the mouse wheel scrolling. Default is FRAME.
+	scrollBy:     0,    // Pixels or items to move per one mouse scroll. 0 to disable scrolling.
+
+	// Dragging
+	dragSource:    null, // Selector or DOM element for catching dragging events. Default is FRAME.
+	mouseDragging: 0,    // Enable navigation by dragging the SLIDEE with mouse cursor.
+	touchDragging: 0,    // Enable navigation by dragging the SLIDEE with touch events.
+	releaseSwing:  0,    // Ease out on dragging swing release.
+	swingSpeed:    0.2,  // Swing synchronization speed, where: 1 = instant, 0 = infinite.
+	elasticBounds: 0,    // Stretch SLIDEE position limits when dragging past FRAME boundaries.
+
+	// Scrollbar
+	scrollBar:     null, // Selector or DOM element for scrollbar container.
+	dragHandle:    0,    // Whether the scrollbar handle should be draggable.
+	dynamicHandle: 0,    // Scrollbar handle represents the ratio between hidden and visible content.
+	minHandleSize: 50,   // Minimal height or width (depends on sly direction) of a handle in pixels.
+	clickBar:      0,    // Enable navigation by clicking on scrollbar.
+	syncSpeed:     0.5,  // Handle => SLIDEE synchronization speed, where: 1 = instant, 0 = infinite.
+
+	// Pagesbar
+	pagesBar:       null, // Selector or DOM element for pages bar container.
+	activatePageOn: null, // Event used to activate page. Can be: click, mouseenter, ...
+	pageBuilder:          // Page item generator.
+		function (index) {
+			return '<li>' + (index + 1) + '</li>';
+		},
+
+	// Navigation buttons
+	forward:  null, // Selector or DOM element for "forward movement" button.
+	backward: null, // Selector or DOM element for "backward movement" button.
+	prev:     null, // Selector or DOM element for "previous item" button.
+	next:     null, // Selector or DOM element for "next item" button.
+	prevPage: null, // Selector or DOM element for "previous page" button.
+	nextPage: null, // Selector or DOM element for "next page" button.
+
+	// Automated cycling
+	cycleBy:       null, // Enable automatic cycling by 'items' or 'pages'.
+	cycleInterval: 5000, // Delay between cycles in milliseconds.
+	pauseOnHover:  0,    // Pause cycling when mouse hovers over the FRAME.
+	startPaused:   0,    // Whether to start in paused sate.
+
+	// Mixed options
+	moveBy:        300,     // Speed in pixels per second used by forward and backward buttons.
+	speed:         0,       // Animations speed in milliseconds. 0 to disable animations.
+	easing:        'swing', // Easing for duration based (tweening) animations.
+	startAt:       0,       // Starting offset in pixels or items.
+	keyboardNavBy: null,    // Enable keyboard navigation by 'items' or 'pages'.
+
+	// Classes
+	draggedClass:  'dragged',  // Class for dragged elements (like SLIDEE or scrollbar handle).
+	activeClass:   'active',   // Class for active items and pages.
+	disabledClass: 'disabled'  // Class for disabled navigation elements.
+});
+```
+
+---
+
+# Options
 
 ---
 
@@ -32,7 +123,7 @@ This option activates item based navigation. There are multiple navigation types
 
 - **forceCentered**
 
-    Same as centered, without the "when possible" part. All items, even first and last ones will be positioned to the center of the frame when they are activated, or just moved there.
+    Same as centered, without the "when possible" part. All items, even first and last ones can be positioned to the center of the frame when they are activated, or just moved there.
 
 ---
 
@@ -462,25 +553,3 @@ Class added to buttons when they are disabled.
 Buttons are being disabled when there would be no action after pressing them. For example: the previous item button when the very first item is activated.
 
 If a button is a `<button>` or `<input>` element, it will also be marked with `disabled="disabled"` attribute.
-
----
-
-# Modifying default options
-
----
-
-All default options are stored in the `Sly.defaults` object. You can modify them simply by:
-
-```js
-Sly.defaults.speed = 300;
-Sly.defaults.smart = 1;
-```
-
-Or you can make it easier with jQuery.extend:
-
-```js
-jQuery.extend(Sly.defaults, {
-	speed: 300,
-	smart: 1
-});
-```
