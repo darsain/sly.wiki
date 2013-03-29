@@ -419,6 +419,9 @@ Examples:
 // Basic usage
 sly.on('load', function () {});
 
+// Multiple events, one callback
+sly.on('load move', function () {});
+
 // Array of callbacks
 sly.on('load', [
 	function () {},
@@ -454,8 +457,11 @@ Examples:
 // Removes one callback from load event
 sly.off('load', fn1);
 
-// Removes multiple callbacks from load event
-sly.off('load', [ fn1, fn2 ]);
+// Removes one callback from multiple events
+sly.off('load move', fn1);
+
+// Removes multiple callbacks from multiple event
+sly.off('load move', [ fn1, fn2 ]);
 
 // Removes all callbacks from load event
 sly.off('load');
