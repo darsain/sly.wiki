@@ -422,8 +422,8 @@ sly.on('load', function () {});
 // Multiple events, one callback
 sly.on('load move', function () {});
 
-// Array of callbacks
-sly.on('load', [
+// Multiple callbacks for multiple events
+sly.on('load move', [
 	function () {},
 	function () {}
 ]);
