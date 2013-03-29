@@ -72,7 +72,9 @@ Sly relatives object:
 }
 ```
 
-All relatives are updated on every position change, so they are always current. The item properties, like `firstItem`,... are `0` & irrelevant in non-item based navigation.
+All relatives are updated on every position change, so they are always current. The relatives are always determined from destination position (`pos.dest`), and never from current position (`pos.cur`).
+
+The item properties in non-item based navigation (`firstItem`, ...) are `0` & irrelevant.
 
 ---
 
