@@ -125,7 +125,7 @@ Array with page start positions:
 ]
 ```
 
-The `sly.activatePage(1)` is than essentially just a shorthand for `sly.slideTo(sly.pages[1])`.
+The `sly.activatePage(1)` is then essentially just a shorthand for `sly.slideTo(sly.pages[1])`.
 
 ---
 
