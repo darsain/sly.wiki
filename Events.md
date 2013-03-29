@@ -1,4 +1,27 @@
-You can register callbacks to Sly events with `.on()` and `.off()` methods [documented here](https://github.com/Darsain/sly/wiki/Methods#on).
+You can register callbacks to Sly events in multiple ways.
+
+Passing in a callbackMap on Sly object creation:
+
+```js
+var frame = new Sly('#frame', options, {
+	load: fn,
+	move: [fn1, fn2] // Multiple callbacks
+}).init();
+```
+
+With `.on()` and `.off()` methods:
+
+```js
+var frame = new Sly('#frame', options);
+
+// Register a callback to multiple events
+frame.on('load move', fn);
+
+// Initiate Sly instance
+frame.init();
+```
+
+More usage examples can be found in the [on & off methods documentation](https://github.com/Darsain/sly/wiki/Methods#on).
 
 ## Common arguments
 
