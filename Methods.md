@@ -52,7 +52,7 @@ Returns the Sly object, so you can do shenanigans like `new Sly().init().destroy
 sly.reload();
 ```
 
-Reloads `sly` instance. Call it if any change has happened to SLIDEE content, like things have been appended, removed, or resized.
+Reloads `sly` instance. Call it if any change has happened to FRAME or its content, like things have been appended, removed, or resized.
 
 ---
 
