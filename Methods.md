@@ -411,7 +411,7 @@ sly.on( eventName, callback );
 Registers a callback to one of the Sly events. All available events and arguments they receive can be found in the [Events documentation](https://github.com/Darsain/sly/wiki/Events).
 
 - **eventName:** `Mixed` Name of the event, or callback map object.
-- **callback:** `Mixed` Callback function, or an array with callback function.
+- **callback:** `Mixed` Callback function, or an array with callback functions.
 
 Examples:
 
