@@ -1,4 +1,6 @@
-When calling the Sly class, the resulting new object exposes a very useful properties. Assuming:
+When calling the Sly class, the resulting new object exposes some useful properties. These properties are read only, and shouldn't be modified.
+
+Assuming:
 
 ```js
 var sly = new Sly(frame, options).init();
