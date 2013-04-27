@@ -21,6 +21,12 @@ frame.on('load move', fn);
 frame.init();
 ```
 
+Events via `jQuery.fn.sly`:
+
+```js
+$('#frame').sly('on', 'load move', fn);
+```
+
 More usage examples can be found in the [on & off methods documentation](https://github.com/Darsain/sly/wiki/Methods#on).
 
 ## Common arguments
