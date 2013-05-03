@@ -1,6 +1,6 @@
 ![Terminology](http://i.imgur.com/iOOloMy.png)
 
-**Terminology:** Sly is being applied to a **FRAME**. **SLIDEE** is a first child of a **FRAME**. The content/items are than inside of a **SLIDEE**.
+**Terminology:** Sly is being applied to a **FRAME**. **SLIDEE** is a first child of a **FRAME**. The content/items are then inside of a **SLIDEE**.
 
 ## HTML
 
