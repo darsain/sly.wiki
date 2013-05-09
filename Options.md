@@ -87,11 +87,7 @@ var frame = new Sly('#frame', {
 });
 ```
 
----
-
 # Options
-
----
 
 ### horizontal
 
@@ -102,7 +98,7 @@ Switches to horizontal mode.
 
 ---
 
-# Item based navigation
+###### Item based navigation
 
 ---
 
@@ -125,16 +121,12 @@ This option activates item based navigation. There are multiple navigation types
 
     Same as centered, without the "when possible" part. All items, even first and last ones can be positioned to the center of the frame when they are activated, or just moved there.
 
----
-
 ### itemSelector
 
 Type: `String`
 Default: `null`
 
 Selector to be used for items. It only makes sense to use a selector that will select only visible items. If you'll select only some items, but leave others visible, the item based navigation won't work properly.
-
----
 
 ### smart
 
@@ -145,16 +137,12 @@ Enables smart navigation. Smart navigation will re-position the activated item t
 
 In centered navigation types, all activated items are positioned to the center of the frame.
 
----
-
 ### activateOn
 
 Type: `String`
 Default: `null`
 
 Event name. When an item will receive this event, it will be activated. You'll mostly want to set it to `click`. Leave `null` to disable activating items by user interaction.
-
----
 
 ### activateMiddle
 
@@ -165,7 +153,7 @@ This will automatically activate an item that happens to be in the middle of the
 
 ---
 
-# Scrolling
+###### Scrolling
 
 ---
 
@@ -178,8 +166,6 @@ Element to be used as a listener for mouse wheel scroll events. By default, FRAM
 
 You can pass a selector string, a DOM element, or a jQuery object with element. You can also pass the `document`, which is quite useful in [parallax mode](https://github.com/Darsain/sly/wiki/Parallax).
 
----
-
 ### scrollBy
 
 Type: `Int`
@@ -189,7 +175,7 @@ Number of pixels, or - in item based navigation - items, to move per one mouse w
 
 ---
 
-# Dragging
+###### Dragging
 
 ---
 
@@ -202,16 +188,12 @@ Element to be used as a listener for dragging initiation events (mousedown/touch
 
 You can pass a selector string, a DOM element, or a jQuery object with element. You can also pass the `document`, which is quite useful in [parallax mode](https://github.com/Darsain/sly/wiki/Parallax).
 
----
-
 ### mouseDragging
 
 Type: `Boolean`
 Default: `false`
 
 Enables navigation by dragging the FRAME content with mouse cursor.
-
----
 
 ### touchDragging
 
@@ -220,16 +202,12 @@ Default: `false`
 
 Enables navigation by dragging the FRAME content with touch events.
 
----
-
 ### releaseSwing
 
 Type: `Boolean`
 Default: `false`
 
 Whether Sly should calculate additional easing path for swipe/swing gestures after draggin has been released. The path length is calculated by the swing strength, i.e. the path that pointer moved in the last 40ms.
-
----
 
 ### swingSpeed
 
@@ -241,8 +219,6 @@ This specifies the release swing animation speed. For this animation Sly uses no
 `1` = immediate, no animation
 `0` = infinitely long animation
 
----
-
 ### elasticBounds
 
 Type: `Boolean`
@@ -252,7 +228,7 @@ Whether to stretch SLIDEE position limits when dragging past FRAME boundaries.
 
 ---
 
-# Scrollbar
+###### Scrollbar
 
 ---
 
@@ -265,16 +241,12 @@ Element to be used as a scrollbar. Scrollbar has to have one child that will rep
 
 You can pass a selector string, a DOM element, or a jQuery object with element.
 
----
-
 ### dragHandle
 
 Type: `Boolean`
 Default: `false`
 
 Whether the scrollbar handle should be draggable (both mouse or touch events).
-
----
 
 ### dynamicHandle
 
@@ -283,8 +255,6 @@ Default: `false`
 
 Whether the scrollbar handle size should be automatically adjusted to represent the ratio between hidden and visible content. When disabled, the handle will stay as big as CSS styles made it.
 
----
-
 ### minHandleSize
 
 Type: `Int`
@@ -292,16 +262,12 @@ Default: `50`
 
 Minimal allowed handle size in pixels when `dynamicHandle` is enabled.
 
----
-
 ### clickBar
 
 Type: `Boolean`
 Default: `false`
 
 Enables navigation by clicking on scrollbar.
-
----
 
 ### syncSpeed
 
@@ -317,7 +283,7 @@ By default, `0.5` means that the synchronization will take 2-3 animation frames,
 
 ---
 
-# Pagesbar
+###### Pagesbar
 
 ---
 
@@ -330,16 +296,12 @@ Pass the element that will be used as a container for page items/buttons.
 
 You can pass a selector string, a DOM element, or a jQuery object with element.
 
----
-
 ### activatePageOn
 
 Type: `String`
 Default: `null`
 
 Event name. When a page item receives this event, the corresponding page will be activated. You'll mostly want to set it to `click`. Leave `null` to disable activating pages by user interaction.
-
----
 
 ### pageBuilder
 
@@ -356,7 +318,7 @@ pageBuilder: function (index) {
 
 ---
 
-# Navigation buttons
+###### Navigation buttons
 
 All of the navigation button options are essentially just a convenience features, and could be easily replicated by [Sly methods](https://github.com/Darsain/sly/wiki/Methods).
 
@@ -371,8 +333,6 @@ Selector string, DOM element, or a jQuery object with element for forward button
 
 Forward button initiates continuous movement forwards on `mousedown`, and stops the movement on `mouseup`.
 
----
-
 ### backward
 
 Type: `Mixed`
@@ -382,16 +342,12 @@ Selector string, DOM element, or a jQuery object with element for backward butto
 
 Backward button initiates continuous movement backwards on `mousedown`, and stops the movement on `mouseup`.
 
----
-
 ### prev
 
 Type: `Mixed`
 Default: `null`
 
 Selector string, DOM element, or a jQuery object with element for previous item button.
-
----
 
 ### next
 
@@ -400,16 +356,12 @@ Default: `null`
 
 Selector string, DOM element, or a jQuery object with element for next item button.
 
----
-
 ### prevPage
 
 Type: `Mixed`
 Default: `null`
 
 Selector string, DOM element, or a jQuery object with element for previous page button.
-
----
 
 ### nextPage
 
@@ -420,7 +372,7 @@ Selector string, DOM element, or a jQuery object with element for next page butt
 
 ---
 
-# Automated cycling
+###### Automated cycling
 
 ---
 
@@ -434,8 +386,6 @@ Activates automated cycling. Can be:
 - **items** - for cycling by items
 - **pages** - for cycling by pages
 
----
-
 ### cycleInterval
 
 Type: `Int`
@@ -443,16 +393,12 @@ Default: `5000`
 
 Delay between cycles in milliseconds.
 
----
-
 ### pauseOnHover
 
 Type: `Boolean`
 Default: `false`
 
 Whether to pause the cycling while the mouse is hovering over the FRAME.
-
----
 
 ### startPaused
 
@@ -463,7 +409,7 @@ When `cycleBy` is enabled, this will start the Sly in paused mode.
 
 ---
 
-# Mixed options
+###### Mixed options
 
 ---
 
@@ -474,8 +420,6 @@ Default: `300`
 
 Default speed in pixels per second used by forward & backward buttons.
 
----
-
 ### speed
 
 Type: `Int`
@@ -483,16 +427,12 @@ Default: `0`
 
 Speed of duration based (tweening) animations in milliseconds.
 
----
-
 ### easing
 
 Type: `String`
 Default: `swing`
 
 Easing function for duration based (tweening) animations. Default build in functions are `linear` & `swing`. For more, install the [jQuery Easing Plugin](http://gsgd.co.uk/sandbox/jquery/easing/).
-
----
 
 ### startAt
 
@@ -502,8 +442,6 @@ Default: `0`
 Offset in pixels to start Sly at. In item based navigations, this is an item index starting at `0`.
 
 For example, when you have `startAt: 300`: In non-item based navigation, this says "move SLIDEE 300 pixels from the start on load". In item based navigation, this says "activated 300th item on Sly load, and place it at the start of the FRAME in basic, or center of the FRAME in centered navigation".
-
----
 
 ### keyboardNavBy
 
@@ -519,7 +457,7 @@ In vertical mode, arrows up & down will activate prev & next page or item. In ho
 
 ---
 
-# Classes
+###### Classes
 
 Class names used on various elements to mark their state.
 
@@ -532,16 +470,12 @@ Default: `dragged`
 
 Class added to scrollbar handle or SLIDEE when they are being dragged.
 
----
-
 ### activeClass
 
 Type: `String`
 Default: `active`
 
 Class added to the active item, or page.
-
----
 
 ### disabledClass
 
