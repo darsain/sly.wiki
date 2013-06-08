@@ -11,7 +11,7 @@
 - Fixed `add()` method not working in IE8.
 - Fixed `load()` sometimes generating a redundant page item.
 - Fixed dragging release sometimes not un-binding event prevention handlers.
-- Added dynamic native FRAME scroll reset. Native scroll of "overflow-hiddened" FRAME happened sometimes in some browsers, which resulted into shifted SLIDEE position.
+- Added dynamic native FRAME scroll reset. Native scroll on FRAME element happenes sometimes in some browsers, and shifts the SLIDEE position. Sly now listens for `scroll` event on FRAME, and resets `frame.scrollLeft` & `frame.scrollTop` to `0` when that happens.
 
 **1.0.0** :: *24th Mar 2013*
 
