@@ -1,3 +1,18 @@
+**1.0.1** :: *8th Jun 2013*
+
+- Implemented direction dependent dragging (horizontal Sly won't disable vertical scrolling on touch devices).
+- Iteration on unresponsive taps when `touchDragging` is enabled. **Needs feedback!**
+- Optimized & improved `moveBy` method. It is now way faster, and can be called super often. Useful when you want to control `moveBy()` speed by mouse cursor position.
+- `moveBy` method now correctly triggers `moveStart` & `moveEnd` events.
+- Fixed bugged handle resulting into bugged everything in one edge case of forceCentered navigation.
+- Fixed incorrect styles being applied to FRAME & SLIDEE when 2D transforms are supported, but 3D are not.
+- Fixed handle not moving in IE8 + parallax mode.
+- Fixed some positioning functions not accepting `immediate` argument.
+- Fixed `add()` method not working in IE8.
+- Fixed `load()` sometimes generating a redundant page item.
+- Fixed dragging release sometimes not un-binding event prevention handlers.
+- Added native FRAME scroll reset. Native scroll happened sometimes in some browser, which resulted into shifted SLIDEE position.
+
 **1.0.0** :: *24th Mar 2013*
 
 - Quite a hand full of bug fixes.
