@@ -54,7 +54,7 @@ sly.on('load', function (eventName) {
 
 ### load
 
-Event triggered on first sly load, and on each `.realod()` method call.
+Event triggered on first sly load, and on each `.reload()` method call.
 
 Callback arguments:
 
