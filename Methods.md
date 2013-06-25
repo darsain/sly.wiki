@@ -62,7 +62,7 @@ Recalculates sizes and positions of elements. Call it if any change has happened
 sly.slideTo( position [, immediate ] );
 ```
 
-Animate SLIDEE to a specific position. In item based navigation, final position will be adjusted to snap items to the edge/center of the visible FRAME.
+Animate SLIDEE to a specific position - offset from the start of a FRAME in pixels. In item based navigation, final position will be adjusted to snap items to the edge/center of the visible FRAME.
 
 - **position:** `Integer` New SLIDEE position. It will be adjusted to fit within `pos.start` and `pos.end`.
 - **immediate:** `Boolean` When `true`, re-positioning will occur immediately without animation.
