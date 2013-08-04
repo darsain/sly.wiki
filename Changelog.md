@@ -1,3 +1,9 @@
+**1.0.2** :: *4th Aug 2013*
+
+- Fixed dragEnd to correctly fire moveEnd event.
+- Fixed infinite caused by dragEnd when `speed: 0`.
+- Fixed mousewheel scrolling not working when jquery.mousewheel plugin is present.
+
 **1.0.1** :: *8th Jun 2013*
 
 - Implemented direction dependent dragging (horizontal Sly won't disable vertical scrolling on touch devices).
