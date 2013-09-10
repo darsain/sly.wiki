@@ -8,6 +8,14 @@ var sly = new Sly(frame, options).init();
 
 ---
 
+### sly.initialized
+
+Type: `Boolean`
+
+Flag of Sly initialized state. `true` when `.init()` has been called, `false` otherwise.
+
+---
+
 ### sly.options
 
 Type: `Object`
