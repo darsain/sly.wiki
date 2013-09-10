@@ -77,7 +77,7 @@ sly.slideBy( delta [, immediate ] );
 
 Animate SLIDEE by an amount of pixels. In item based navigation, final position will be adjusted to snap items to edge/center of the visible FRAME.
 
-- **delta:** `Integer` Negative animates towards the beginning, positive towards the end. The final position will be adjusted to fit within `pos.start` and `pos.end`.
+- **delta:** `Integer` Number of pixels, or items (in item based navigation) to slide the SLIDEE by. Negative animates towards the beginning, positive towards the end. The final position will be adjusted to fit within `pos.start` and `pos.end`.
 - **immediate:** `Boolean` When `true`, re-positioning will occur immediately without animation.
 
 This method is essentially just a shorthand for `sly.slideTo(sly.pos.dest + delta)`.
@@ -437,6 +437,17 @@ sly.on({
 	]
 });
 ```
+
+### one
+
+```js
+sly.one( eventName, callback );
+```
+
+Same as `.on()` method, but registered callbacks will be executed only once, and will be unbind afterwards.
+
+- **eventName:** `Mixed` Name of the event, or callback map object.
+- **callback:** `Mixed` Callback function, or an array with callback functions.
 
 ---
 
