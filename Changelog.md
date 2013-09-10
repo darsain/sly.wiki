@@ -1,3 +1,10 @@
+**1.1.0** :: *10th Sep 2013*
+
+- New method [`.one()`](https://github.com/Darsain/sly/wiki/Methods#one), binding events that should be executed only once.
+- Exposing [`sly.initialized`](https://github.com/Darsain/sly/wiki/Properties#slyinitialized) flag.
+- Fixed duplicate execution of some events.
+- Fixed executing undefined callbacks when one of the prior callbacks in the queue unbound itself.
+
 **1.0.2** :: *4th Aug 2013*
 
 - Fixed dragEnd to correctly fire moveEnd event.
