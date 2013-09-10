@@ -9,13 +9,16 @@ var frame = new Sly('#frame', options, {
 }).init();
 ```
 
-With `.on()` and `.off()` methods:
+With `.on()`, `.one()` and `.off()` methods:
 
 ```js
 var frame = new Sly('#frame', options);
 
 // Register a callback to multiple events
 frame.on('load move', fn);
+
+// Register a callback that will be executed only once
+frame.one('load', fn);
 
 // Initiate Sly instance
 frame.init();
@@ -27,7 +30,7 @@ Events via `jQuery.fn.sly`:
 $('#frame').sly('on', 'load move', fn);
 ```
 
-More usage examples can be found in the [on & off methods documentation](https://github.com/Darsain/sly/wiki/Methods#on).
+More usage examples can be found in the [on, one, and off methods documentation](https://github.com/Darsain/sly/wiki/Methods#on).
 
 ## Common arguments
 
