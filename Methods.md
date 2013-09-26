@@ -364,7 +364,7 @@ Removes one element from SLIDEE, and reloads the Sly object.
 sly.moveAfter( item, position );
 ```
 
-Moves an item after the position index. Irrelevant in non-item based navigation.
+Method for re-arranging items. Moves an item after the position index. Irrelevant in non-item based navigation.
 
 - **item:** `Mixed` Item to be positioned. Can be DOM element, or relative item index.
 - **position:** `Mixed` Anchor item. Can be DOM element, or relative item index.
@@ -386,7 +386,7 @@ sly.moveAfter(-2, 5); // Moves the second to last item after the 6th item
 sly.moveBefore( item, position );
 ```
 
-Moves an item before the position index. Irrelevant in non-item based navigation.
+Method for re-arranging items. Moves an item before the position index. Irrelevant in non-item based navigation.
 
 - **item:** `Mixed` Item to be positioned. Can be DOM element, or relative item index.
 - **position:** `Mixed` Anchor item. Can be DOM element, or relative item index.
