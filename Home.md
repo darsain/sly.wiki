@@ -25,7 +25,3 @@ All events triggered by Sly and how to register callbacks to them.
 ## [Parallax](https://github.com/Darsain/sly/wiki/Parallax)
 
 How to initiate and use Sly in a parallax mode.
-
-## [Known Issues](https://github.com/Darsain/sly/wiki/Known-Issues)
-
-What to look out for when using Sly.
