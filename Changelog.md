@@ -1,3 +1,11 @@
+**1.2.0** :: *31th Oct 2013*
+
+- Implemented scrolling speed normalization between different browsers and input devices. Scrolling speed with mouse or MacBook trackpads should feel similar now.
+- Dragging initiation optimized to be more responsive. You no longer need to drag a certain destination before dragging kicks in.
+- Sly'll now refuse to initiate dragging if source element is interactive. Meaning if you mousedown/touchstart on an `input`, `button`, `textarea`, or a `select` element, dragging won't start.
+- Added `interactive` option. It is a selector to extend the pool of what should be considered an *interactive element*.
+- Hand full of bug fixes.
+
 **1.1.0** :: *10th Sep 2013*
 
 - New method [`.one()`](https://github.com/Darsain/sly/wiki/Methods#one), binding events that should be executed only once.
