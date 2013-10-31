@@ -42,6 +42,7 @@ var frame = new Sly('#frame', {
 	releaseSwing:  0,    // Ease out on dragging swing release.
 	swingSpeed:    0.2,  // Swing synchronization speed, where: 1 = instant, 0 = infinite.
 	elasticBounds: 0,    // Stretch SLIDEE position limits when dragging past FRAME boundaries.
+	interactive:   null, // Selector for special interactive elements.
 
 	// Scrollbar
 	scrollBar:     null, // Selector or DOM element for scrollbar container.
@@ -179,6 +180,8 @@ Number of pixels, or - in item based navigation - items, to move per one mouse w
 
 ---
 
+Dragging can't be initiated by interactive elements. By default, Sly recognizes `input`, `button`, `select`, or a `textarea` elements as interactive. You can expand this pool by passing a selector into [`interactive`](#interactive) option described below.
+
 ### dragSource
 
 Type: `Mixed`
@@ -225,6 +228,13 @@ Type: `Boolean`
 Default: `false`
 
 Whether to stretch SLIDEE position limits when dragging past FRAME boundaries.
+
+### interactive
+
+Type: `String`
+Default: `null`
+
+Selector for elements that should be treated as interactive. Interactive elements don't initiate dragging. By default, Sly recognizes `input`, `button`, `select`, or a `textarea` elements as interactive. You can expand this pool by passing a selector into this option.
 
 ---
 
@@ -320,9 +330,9 @@ pageBuilder: function (index) {
 
 ###### Navigation buttons
 
-All of the navigation button options are essentially just a convenience features, and could be easily replicated by [Sly methods](https://github.com/Darsain/sly/wiki/Methods).
-
 ---
+
+All of the navigation button options are essentially just a convenience features, and could be easily replicated by [Sly methods](https://github.com/Darsain/sly/wiki/Methods).
 
 ### forward
 
@@ -459,9 +469,9 @@ In vertical mode, arrows up & down will activate prev & next page or item. In ho
 
 ###### Classes
 
-Class names used on various elements to mark their state.
-
 ---
+
+Class names used on various elements to mark their state.
 
 ### draggedClass
 
