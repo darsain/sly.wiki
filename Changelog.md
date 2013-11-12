@@ -1,4 +1,8 @@
-**1.2.0** :: *31th Oct 2013*
+**1.2.1** :: *12th Nov 2013*
+
+- Fixed page generation for item-based navigation.
+
+**1.2.0** :: *31st Oct 2013*
 
 - Implemented scrolling speed normalization between different browsers and input devices. Scrolling speed with mouse or MacBook trackpads should feel similar now.
 - Dragging initiation optimized to be more responsive. You no longer need to drag a certain destination before dragging kicks in.
