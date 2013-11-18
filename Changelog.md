@@ -1,3 +1,7 @@
+**1.2.2** :: *18th Nov 2013*
+
+- Fixed Sly locking perpendicular touch scrolling.
+
 **1.2.1** :: *12th Nov 2013*
 
 - Fixed page generation for item-based navigation.
