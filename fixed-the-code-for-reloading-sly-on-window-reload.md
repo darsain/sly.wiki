@@ -26,9 +26,9 @@ sly.reload();    // Reload Sly
 ```
 A common usecase is wanting sly to be reloaded when the user resizes the browser. The following accomplishes that
 ```
-  $(window).resize(function(e) {
-        $frame.sly('reload');
-  });
+  window.onresize = function() {
+        sly.reload();
+  };
 ```
 
 ---
