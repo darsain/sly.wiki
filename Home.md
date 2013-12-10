@@ -1,27 +1,27 @@
-## [Markup](https://github.com/Darsain/sly/wiki/Markup)
+## [Markup](https://github.com/darsain/sly/wiki/Markup)
 
 How should the HTML look like.
 
-## [Calling](https://github.com/Darsain/sly/wiki/Calling)
+## [Calling](https://github.com/darsain/sly/wiki/Calling)
 
 You can call Sly via a jQuery proxy, or directly by calling the `Sly` class, which provides a lot more control and functionality.
 
-## [Options](https://github.com/Darsain/sly/wiki/Options)
+## [Options](https://github.com/darsain/sly/wiki/Options)
 
 Detailed description of all available Sly options.
 
-## [Properties](https://github.com/Darsain/sly/wiki/Properties)
+## [Properties](https://github.com/darsain/sly/wiki/Properties)
 
 All available Sly instance properties.
 
-## [Methods](https://github.com/Darsain/sly/wiki/Methods)
+## [Methods](https://github.com/darsain/sly/wiki/Methods)
 
 Sly instance methods.
 
-## [Events](https://github.com/Darsain/sly/wiki/Events)
+## [Events](https://github.com/darsain/sly/wiki/Events)
 
 All events triggered by Sly and how to register callbacks to them.
 
-## [Parallax](https://github.com/Darsain/sly/wiki/Parallax)
+## [Parallax](https://github.com/darsain/sly/wiki/Parallax)
 
 How to initiate and use Sly in a parallax mode.
