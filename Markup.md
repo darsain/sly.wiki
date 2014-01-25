@@ -29,6 +29,18 @@ Otherwise in item-based navigation, you need a strict list of items, like:
 
 But the actual tags are not enforced. Dividitis is not discriminated :)
 
+### Scroll bar
+
+The markup for a scroll bar is similar. You have an element that represents a scroll bar, and the handle is than its first child (doesn't have to have any class):
+
+```html
+<div id="scrollbar">
+	<div class="handle"></div>
+</div>
+```
+
+You than pass the element with `id="scrollbar"` into the `scrollBar` option.
+
 ## Styling elements
 
 There are a few rules you should follow:
@@ -50,19 +62,36 @@ This is not a problem in vertical mode, as height of a SLIDEE is re-sized automa
 
 However, in horizontal non-item based navigation (`itemNav: 0`), you have to set the width of a SLIDEE manually, otherwise SLIDEE size will always equal FRAME size, which means that there is nowhere to scroll.
 
-## Scroll bar
+### Examples
 
-The markup for a scroll bar is similar. You have an element that represents a scroll bar, and the handle is than its first child (doesn't have to have any class):
+Horizontal item based navigation:
 
-```html
-<div id="scrollbar">
-	<div class="handle"></div>
-</div>
+```css
+.frame { width: 100%; height: 160px; padding: 0; }
+.frame .slidee { margin: 0; padding: 0; height: 100%; list-style: none; }
+.frame .slidee li { float: left; margin: 0 5px 0 0; padding: 0; width: 120px; height: 100%; }
 ```
 
-You than pass the element with `id="scrollbar"` into the `scrollBar` option.
+Vertical item based navigation:
 
-#### Styling scroll bar
+```css
+.frame { padding: 0; width: 300px; height: 400px; }
+.frame .slidee { margin: 0; padding: 0; width: 100%; list-style: none; }
+.frame .slidee li { float: left; margin: 0 0 5px 0; padding: 0; width: 100%; height: 100px; }
+```
+
+Vertical non-item based navigation:
+
+In this example `.slidee` is just a `div` and its content is whatever you want it to be.
+
+```css
+.frame { padding: 0; width: 300px; height: 400px; }
+.frame .slidee { margin: 0; padding: 1em; }
+```
+
+The example for horizontal non-item based navigation doesn't exist. Read why [above](#wiki-horizontal-non-item-based-navigation).
+
+### Styling scrollbar
 
 When styling a scroll bar & handle, you should follow the same rules as styling FRAME & SLIDEE:
 
@@ -70,6 +99,30 @@ When styling a scroll bar & handle, you should follow the same rules as styling 
 - Handle should have no margin in a correspondent Sly direction.
 
 In other words, if you enable horizontal mode, scroll bar element should have no padding top & bottom, while handle should have no margin top & bottom. The same applies in vertical mode, but for left & right margins/padding.
+
+### Examples
+
+Scrollbar for horizontal navigation:
+
+```css
+.scrollbar { width: 100%; height: 10px; }
+.scrollbar .handle {
+	width: 100px; /* overriden if dynamicHandle: 1 */
+	height: 100%;
+	background: #222;
+}
+```
+
+Scrollbar for vertical navigation:
+
+```css
+.scrollbar { width: 10px; height: 400px; }
+.scrollbar .handle {
+	width: 100%;
+	height: 100px; /* overriden if dynamicHandle: 1 */
+	background: #222;
+}
+```
 
 ## Notable behaviors
 
