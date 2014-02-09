@@ -1,3 +1,7 @@
+**1.2.3** :: *9th Feb 2014*
+
+- Fixed the need to click on an item twice to activate it after dragging finished from different target.
+
 **1.2.2** :: *18th Nov 2013*
 
 - Fixed Sly locking perpendicular touch scrolling.
