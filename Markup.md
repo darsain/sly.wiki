@@ -7,7 +7,7 @@
 In non-item based navigation, the content can be anything, and HTML would look something like this:
 
 ```html
-<div id="frame">
+<div class="frame">
 	<div class="slidee">
 		<h2>This in here...</h2>
 		<p>...can be anything. <strong>Anything!</strong></p>
@@ -18,7 +18,7 @@ In non-item based navigation, the content can be anything, and HTML would look s
 Otherwise in item-based navigation, you need a strict list of items, like:
 
 ```html
-<div id="frame">
+<div class="frame">
 	<ul class="slidee">
 		<li></li> // Item
 		<li></li> // Item
@@ -34,7 +34,7 @@ But the actual tags are not enforced. Dividitis is not discriminated :)
 The markup for a scroll bar is similar. You have an element that represents a scroll bar, and the handle is than its first child (doesn't have to have any class):
 
 ```html
-<div id="scrollbar">
+<div class="scrollbar">
 	<div class="handle"></div>
 </div>
 ```
