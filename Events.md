@@ -128,7 +128,7 @@ Callback arguments:
 
 ### moveStart
 
-Event triggered on start of every animation or dragging.
+Event triggered on start of every animation or dragging. *or dragging* means that `moveStart` will fire only when you start dragging (touchstart, mousedown), and not when you just pause and start moving again.
 
 Callback arguments:
 
@@ -138,7 +138,7 @@ Callback arguments:
 
 ### moveEnd
 
-Event triggered on end of every animation or dragging.
+Event triggered on end of every animation or dragging. *or dragging* means that `moveEnd` will fire only when you stop dragging (touchend, mouseup), and not when you just stop moving.
 
 Callback arguments:
 
