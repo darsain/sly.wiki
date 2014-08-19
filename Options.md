@@ -34,6 +34,7 @@ var frame = new Sly('#frame', {
 	// Scrolling
 	scrollSource: null, // Element for catching the mouse wheel scrolling. Default is FRAME.
 	scrollBy:     0,    // Pixels or items to move per one mouse scroll. 0 to disable scrolling.
+	scrollHijack: 300,  // Milliseconds since last wheel event after which it is acceptable to hijack global scroll.
 
 	// Dragging
 	dragSource:    null, // Selector or DOM element for catching dragging events. Default is FRAME.
@@ -173,6 +174,13 @@ Type: `Int`
 Default: `0`
 
 Number of pixels, or - in item based navigation - items, to move per one mouse wheel scroll event. Leave at `0` to disable.
+
+### scrollHijack
+
+Type: `Int`
+Default: `300`
+
+Number of milliseconds since last global wheel event after which it is acceptable to hijack global scroll.
 
 ---
 
