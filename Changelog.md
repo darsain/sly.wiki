@@ -1,3 +1,8 @@
+**1.2.4** :: *19th Aug 2014*
+
+- Implemented protection against hijacking global scrolling.
+- Moved scrolling implementation from `mousewheel` + `DOMMouseScroll` to `wheel` event with fallback to `mousewheel` in IE8-. Introduced Chrome 31+ requirement if you want to use mouse wheel/trackpad scrolling.
+
 **1.2.3** :: *9th Feb 2014*
 
 - Fixed the need to click on an item twice to activate it after dragging finished from different target.
