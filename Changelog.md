@@ -1,3 +1,7 @@
+**1.2.5** :: *28th Aug 2014*
+
+- Dragging overhaul. Fixes a lot of issues with touch dragging on mobile devices.
+
 **1.2.4** :: *19th Aug 2014*
 
 - Implemented protection against hijacking global scrolling.
