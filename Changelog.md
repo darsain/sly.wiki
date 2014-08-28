@@ -1,6 +1,6 @@
 **1.2.5** :: *28th Aug 2014*
 
-- Dragging overhaul. Fixes a lot of issues with touch dragging on mobile devices.
+- Dragging overhaul. Fixes a lot of issues with touch dragging on mobile devices. You can test the difference here: http://fiddle.jshell.net/0duf5h6b/show/light/
 
 **1.2.4** :: *19th Aug 2014*
 
